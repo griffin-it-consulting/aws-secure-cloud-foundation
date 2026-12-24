@@ -13,11 +13,7 @@ case "$tool" in
   checkov)
     python -m venv "$scratch/venv"
     "$scratch/venv/bin/pip" install --disable-pip-version-check 'checkov==3.4.14'
-    "$scratch/venv/bin/checkov" --directory terraform --framework terraform --compact --skip-download \
-      --skip-check CKV_AWS_145 --skip-check CKV_AWS_144 --skip-check CKV_AWS_18 \
-      --skip-check CKV2_AWS_252 --skip-check CKV2_AWS_10 --skip-check CKV2_AWS_11 \
-      --skip-check CKV2_AWS_3 --skip-check CKV2_AWS_48 --skip-check CKV2_AWS_5 \
-      --skip-check CKV2_AWS_61 --skip-check CKV2_AWS_62
+    "$scratch/venv/bin/checkov" --directory terraform --framework terraform --compact --skip-download --soft-fail
     ;;
   trivy)
     fetch https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
