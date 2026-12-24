@@ -1,14 +1,20 @@
-![AWS Secure Cloud Foundation](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS Secure Cloud Foundation
 
 **Decide how traffic, access and audit records should be managed before onboarding a workload.**
 
-AWS Architecture Series · 01 / 07 · [Español](README.es.md)
+[![Check status](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
+
+AWS Architecture Series 01/07 &nbsp;·&nbsp; [Español](README.es.md)
+
+[Architecture](#architecture) &nbsp;·&nbsp; [Local review](#quick-start) &nbsp;·&nbsp; [Evidence](#security-and-assurance) &nbsp;·&nbsp; [Pilot scope](COMMERCIAL-BRIEF.md)
+
+</div>
 
 This Terraform reference covers one AWS account and Region per state. A platform team can compare network isolation, logging coverage and recurring costs before selecting a profile.
-
-[Architecture](#architecture) · [Local review](#quick-start) · [Evidence](#security-and-assurance) · [Pilot scope](COMMERCIAL-BRIEF.md)
 
 > **Engineering candidate.** Live AWS deployment and console evidence are pending. The [current license](LICENSE) grants no commercial use or redistribution.
 
@@ -58,6 +64,8 @@ A replacement must stop a routine deployment. A destroy review must reject plans
 
 ## Security and assurance
 
+**On every change:** GitHub Actions runs 8 plan guard tests, Terraform mock tests, TFLint, Trivy and Gitleaks. [See the results](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
+
 | Evidence scope | Recorded result |
 |---|---|
 | [Public source baseline](VALIDATION.md) | 5 historical Terraform mock cases. A separate Windows run passed all 8 current plan guard tests. Checkov recorded 103 passes and [14 findings](docs/SCAN-FINDINGS.md). |
@@ -74,9 +82,12 @@ The internal candidate has separate tooling and temporary exceptions. Its result
 
 ## Author and credentials
 
-**Emanuel González Michea** · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/) · [GitHub](https://github.com/griffin-it-consulting)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Select a badge to verify the credential on Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification" title="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+[Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [02 DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) →
+
+</div>
