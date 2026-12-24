@@ -74,7 +74,7 @@ The internal candidate has separate tooling and temporary exceptions. Its result
 
 ## Author and credentials
 
-**Emanuel González Michea** · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/) · [GitHub](https://github.com/emanuelgm1998-byte)
+**Emanuel González Michea** · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/) · [GitHub](https://github.com/griffin-it-consulting)
 
 Select a badge to verify the credential on Credly.
 

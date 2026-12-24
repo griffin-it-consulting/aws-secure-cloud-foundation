@@ -72,7 +72,7 @@ La edición interna tiene herramientas propias y excepciones temporales. Sus res
 
 ## Autor y credenciales
 
-**Emanuel González Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Selecciona una insignia para verificar la credencial en Credly.
 
