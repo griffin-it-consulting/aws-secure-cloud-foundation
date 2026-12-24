@@ -33,6 +33,16 @@ Every profile has its own S3 state key. The bootstrap root owns the state bucket
 
 Trace application egress, audit delivery and the approved-plan handoff through the five diagrams in the [architecture guide](architecture/ARCHITECTURE.md).
 
+## Quick start
+
+Review the [plan guard](scripts/check_plan.py) and run its synthetic cases from the repository root with Python 3.10+. The test needs no cloud credentials.
+
+~~~powershell
+python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+~~~
+
+A replacement must stop a routine deployment. A destroy review must reject plans containing creations or updates. For any live use, review [configuration](docs/CONFIGURATION.md) and agree on [deployment controls](docs/DEPLOYMENT.md) first. The repository contains operational scripts capable of changing infrastructure.
+
 ## Capabilities
 
 - Two-AZ IPv4 VPC with public, private application and isolated data tiers. Includes six route tables, default-deny attachment groups and optional single-AZ or per-AZ NAT.
@@ -51,16 +61,6 @@ The automation references Terraform 1.17.1 and AWS provider 6.28.0. Windows x64 
 | Enterprise | Professional features, plus GuardDuty, Config and Security Hub CSPM. | Accounts requiring continuous posture and threat visibility. |
 
 Each profile has separate inputs and state. All sample profiles leave NAT off. Optional workload entry points cover ALB, EC2, ECS Fargate, RDS, CloudFront and WAF. [Workload integration guide](examples/README.md)
-
-## Quick start
-
-Review the [plan guard](scripts/check_plan.py) and run its synthetic cases from the repository root with Python 3.10+. The test needs no cloud credentials.
-
-~~~powershell
-python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-~~~
-
-A replacement must stop a routine deployment. A destroy review must reject plans containing creations or updates. For any live use, review [configuration](docs/CONFIGURATION.md) and agree on [deployment controls](docs/DEPLOYMENT.md) first. The repository contains operational scripts capable of changing infrastructure.
 
 ## Security and assurance
 

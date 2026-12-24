@@ -35,6 +35,16 @@ La red usa dos zonas de disponibilidad y capas pública, privada de aplicación 
 
 [Arquitectura y cinco diagramas](architecture/ARCHITECTURE.es.md) · [Decisiones](architecture/decisions/README.md) · [Integración de aplicaciones](examples/README.md)
 
+## Inicio rápido
+
+Revisa el [control de planes](scripts/check_plan.py) y ejecuta los casos sintéticos desde la raíz con Python 3.10 o posterior. La prueba funciona sin credenciales cloud.
+
+~~~powershell
+python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+~~~
+
+Una sustitución debe detener un despliegue rutinario. Una solicitud de eliminación debe rechazar creaciones o actualizaciones. Antes de cualquier uso real, revisa la [configuración](docs/CONFIGURATION.md) y acuerda los [controles de despliegue](docs/DEPLOYMENT.md). El repositorio incluye scripts operativos capaces de modificar infraestructura.
+
 ## Capacidades y perfiles
 
 - VPC IPv4, seis tablas de rutas, grupos de seguridad y opciones NAT por zona o compartidas.
@@ -49,16 +59,6 @@ La red usa dos zonas de disponibilidad y capas pública, privada de aplicación 
 | Enterprise | Professional más GuardDuty, Config y Security Hub CSPM | Mayor cobertura regional de detección y postura. |
 
 Todos los ejemplos mantienen NAT desactivado. Los perfiles comparten código y separan entradas y estado. Los servicios de cuenta existentes requieren una revisión de propiedad. [Configuración](docs/CONFIGURATION.md) · [Costos](COST-ESTIMATION.md)
-
-## Inicio rápido
-
-Revisa el [control de planes](scripts/check_plan.py) y ejecuta los casos sintéticos desde la raíz con Python 3.10 o posterior. La prueba funciona sin credenciales cloud.
-
-~~~powershell
-python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-~~~
-
-Una sustitución debe detener un despliegue rutinario. Una solicitud de eliminación debe rechazar creaciones o actualizaciones. Antes de cualquier uso real, revisa la [configuración](docs/CONFIGURATION.md) y acuerda los [controles de despliegue](docs/DEPLOYMENT.md). El repositorio incluye scripts operativos capaces de modificar infraestructura.
 
 ## Seguridad y validación
 
