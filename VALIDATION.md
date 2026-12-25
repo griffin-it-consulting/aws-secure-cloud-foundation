@@ -2,9 +2,9 @@
 
 **Checkov reports 14 open findings. Live deployment was not tested.** The release remains conditional on security acceptance, the customer IAM and GitHub setup, and licensing approval.
 
-## Hosted checks — 2026-12-24
+## Hosted checks — 2026-12-25
 
-On Ubuntu, [Terraform CI](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914785) passed 8 plan guard tests and five Terraform mock tests, plus formatting, linting and documentation checks. The [security scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914757) reported no Trivy findings at HIGH/CRITICAL, no Gitleaks leaks, and 103 passed and 14 failed Checkov checks. The plan and deployment workflows have no recorded runs.
+On Ubuntu, [Terraform CI](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387539) passed 8 plan guard tests and five Terraform mock tests, plus formatting, linting and documentation checks. The [security scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387571) reported no Trivy findings at HIGH/CRITICAL, no Gitleaks leaks, and 103 passed and 14 failed Checkov checks. The plan and deployment workflows have no recorded runs.
 
 ## Local checks — 2026-12-03
 

@@ -93,7 +93,7 @@ These are subtotals for us-east-1 at low usage, without NAT, using prices review
 
 **This is a demonstration with fictitious data.** The accounts, plans and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-**What was checked.** On 24 December 2026, GitHub Actions passed [eight plan guard tests and five Terraform tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914785) with a simulated AWS provider. In the [security scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914757), Trivy found no high or critical problems and Gitleaks found no secrets. The same checks run on every change.
+**What was checked.** On 25 December 2026, GitHub Actions passed [eight plan guard tests and five Terraform tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387539) with a simulated AWS provider. In the [security scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387571), Trivy found no high or critical problems and Gitleaks found no secrets. The same checks run on every change.
 
 **What is still open.** Checkov, a security scanner for Terraform, records 103 passed and [14 failed](docs/SCAN-FINDINGS.md) checks. GitHub Actions shows that result but does not block changes because of it. Before using this foundation, each finding must be fixed or accepted.
 

@@ -93,7 +93,7 @@ Son subtotales para us-east-1 con uso bajo, sin NAT y con precios revisados el 3
 
 **Esto es una demostración con datos ficticios.** Las cuentas, planes y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-**Qué se validó.** El 24 de diciembre de 2026, GitHub Actions aprobó [ocho pruebas del control de planes y cinco de Terraform](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914785) con un proveedor AWS simulado. En el [análisis de seguridad](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914757), Trivy no encontró problemas altos o críticos y Gitleaks no encontró secretos. Las mismas comprobaciones se ejecutan en cada cambio.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó [ocho pruebas del control de planes y cinco de Terraform](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387539) con un proveedor AWS simulado. En el [análisis de seguridad](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387571), Trivy no encontró problemas altos o críticos y Gitleaks no encontró secretos. Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 103 comprobaciones aprobadas y [14 fallidas](docs/SCAN-FINDINGS.md). GitHub Actions muestra ese resultado, pero no bloquea los cambios por él. Antes de usar esta base, hay que corregir o aceptar cada hallazgo.
 
