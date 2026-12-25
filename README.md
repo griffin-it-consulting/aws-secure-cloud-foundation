@@ -4,83 +4,127 @@
 
 # AWS Secure Cloud Foundation
 
-**Decide how traffic, access and audit records should be managed before onboarding a workload.**
+**Agree on the network, permissions, logs and cost of your AWS account before you add the first application.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-AWS Architecture Series 01/07 &nbsp;·&nbsp; [Español](README.es.md)
-
-[Architecture](#architecture) &nbsp;·&nbsp; [Local review](#quick-start) &nbsp;·&nbsp; [Evidence](#security-and-assurance) &nbsp;·&nbsp; [Pilot scope](COMMERCIAL-BRIEF.md)
+[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
-This Terraform reference covers one AWS account and Region per state. A platform team can compare network isolation, logging coverage and recurring costs before selecting a profile.
+## The problem
 
-> **Engineering candidate.** Live AWS deployment and console evidence are pending. The [current license](LICENSE) grants no commercial use or redistribution.
+You are about to run applications in an AWS account. Before the first one, someone has to decide:
 
-| Decision | Inspect | Acceptance question |
-|---|---|---|
-| Network exposure | [Routing and subnets](architecture/diagrams/network.svg) | Which tiers need outbound access? |
-| Release authority | [Identity policies](docs/IAM-POLICIES.md) | Who can review, deploy and retire resources? |
-| Audit and recovery | [Operations](docs/OPERATIONS.md) | Who can restore state and verify log delivery? |
-| Spend | [Cost assumptions](COST-ESTIMATION.md) | Which controls require a recurring budget? |
+- What will be reachable from the Internet, and what stays isolated?
+- Who can review, apply or delete infrastructure?
+- Which records will exist if there is an incident?
+- What will each security control cost per month?
+
+Changing these decisions once applications are running is usually harder than agreeing on them first.
+
+## What this demonstration delivers
+
+It is a network, permissions and logging foundation for one AWS account and one Region, written in Terraform so it can be reviewed before it is created.
+
+| Question | What you can look at |
+| --- | --- |
+| What is exposed? | A [network diagram](architecture/diagrams/network.svg) with public, private and isolated data tiers |
+| Who can change it? | [Separate permissions](docs/IAM-POLICIES.md) for planning and for deploying |
+| Can something be deleted by mistake? | A guard that rejects deletions and replacements in a normal deployment |
+| What will it cost? | A [monthly estimate](COST-ESTIMATION.md) per profile, with its assumptions |
+| What is still open? | [14 security findings](docs/SCAN-FINDINGS.md), explained one by one |
+
+## Try it
+
+Try the guard that protects against accidental deletions. It runs on your computer with Git and Python 3.10 or later. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
+cd aws-secure-cloud-foundation
+python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
+cd aws-secure-cloud-foundation
+python3 -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+```
+
+You will see eight tests with fictitious plans. A normal creation passes. A plan that replaces a resource is stopped. A deletion request cannot create or modify anything.
+
+**Do not run the deployment scripts to try it.** The repository contains scripts that can change real infrastructure. Read the [deployment guide](docs/DEPLOYMENT.md) first.
 
 ## Architecture
 
-Every profile has its own S3 state key. The bootstrap root owns the state bucket and optional OIDC roles. The environment root owns the VPC and regional controls. This separation lets operators retire a workload environment while preserving the state store and its recovery history.
+![Regional AWS foundation: network, permissions, logs and state](architecture/diagrams/high-level.svg)
 
-![Regional foundation architecture](architecture/diagrams/high-level.svg)
+The network uses two Availability Zones and three tiers. The data tier's routes include no default route to the Internet. Terraform's history is stored separately, so it survives if the environment is retired.
 
-Trace application egress, audit delivery and the approved-plan handoff through the five diagrams in the [architecture guide](architecture/ARCHITECTURE.md).
+[Architecture and five diagrams](architecture/ARCHITECTURE.md) · [Design decisions](architecture/decisions/README.md) · [Threat model](docs/THREAT-MODEL.md)
 
-## Quick start
+<details>
+<summary><b>Technical details</b></summary>
 
-Review the [plan guard](scripts/check_plan.py) and run its synthetic cases from the repository root with Python 3.10+. The test needs no cloud credentials.
+- **Network.** IPv4 VPC, six route tables, default-deny security groups and optional NAT, shared or per zone.
+- **State.** Versioned S3, TLS only, with native locking.
+- **Permissions.** Separate GitHub (OIDC) roles, limited to the profile and the repository.
+- **Logs and detection.** CloudTrail, Flow Logs, KMS, Config, GuardDuty and Security Hub CSPM, depending on the profile.
+- **Delivery.** Approval of a saved, encrypted plan.
+- **Versions.** Terraform 1.17.1 and AWS provider 6.28.0.
 
-~~~powershell
-python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-~~~
+| Profile | What the sample includes | Modeled monthly cost |
+| --- | --- | ---: |
+| Starter | Network. Budget and audit are optional | USD 0.03 |
+| Professional | CloudTrail, KMS, Flow Logs, an alarm and an S3 endpoint | USD 6.64 |
+| Enterprise | Professional plus GuardDuty, Config and Security Hub CSPM | USD 13.44 |
 
-A replacement must stop a routine deployment. A destroy review must reject plans containing creations or updates. For any live use, review [configuration](docs/CONFIGURATION.md) and agree on [deployment controls](docs/DEPLOYMENT.md) first. The repository contains operational scripts capable of changing infrastructure.
+These are subtotals for us-east-1 at low usage, without NAT, using prices reviewed on 3 December 2026. They are not a quote. One NAT adds about USD 36.50 per month per zone, before traffic. [Assumptions and exclusions](COST-ESTIMATION.md)
 
-## Capabilities
+[Configuration](docs/CONFIGURATION.md) · [Operations](docs/OPERATIONS.md) · [Connecting applications](examples/README.md)
 
-- Two-AZ IPv4 VPC with public, private application and isolated data tiers. Includes six route tables, default-deny attachment groups and optional single-AZ or per-AZ NAT.
-- Optional S3 gateway endpoint, validated CloudTrail management logs, CloudWatch Flow Logs, customer-managed KMS encryption, Config, GuardDuty and Security Hub CSPM.
-- Versioned TLS-only S3 remote state with native locking, and separate GitHub OIDC roles scoped to the profile and repository.
-- Offline Terraform mock tests, static scanners, manual GitHub dispatch and reviewed saved-plan deployment.
+</details>
 
-The automation references Terraform 1.17.1 and AWS provider 6.28.0. Windows x64 is the initial validation target. Linux compatibility is unverified.
+## Scope
 
-## Profiles
+**This is a demonstration with fictitious data.** The accounts, plans and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-| Profile | Sample selections | Intended use |
-| --- | --- | --- |
-| Starter | Network baseline. Budget and audit opt-in. | Early platform or low-volume account. |
-| Professional | CloudTrail, KMS, Flow Logs, CloudWatch alarm and S3 gateway endpoint. | SaaS and production platform accounts requiring audit and monitoring. |
-| Enterprise | Professional features, plus GuardDuty, Config and Security Hub CSPM. | Accounts requiring continuous posture and threat visibility. |
+**What was checked.** On 25 December 2026, GitHub Actions passed [eight plan guard tests and five Terraform tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387539) with a simulated AWS provider. In the [security scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51781387571), Trivy found no high or critical problems and Gitleaks found no secrets. The same checks run on every change.
 
-Each profile has separate inputs and state. All sample profiles leave NAT off. Optional workload entry points cover ALB, EC2, ECS Fargate, RDS, CloudFront and WAF. [Workload integration guide](examples/README.md)
+**What is still open.** Checkov, a security scanner for Terraform, records 103 passed and [14 failed](docs/SCAN-FINDINGS.md) checks. GitHub Actions shows that result but does not block changes because of it. Before using this foundation, each finding must be fixed or accepted.
 
-## Security and assurance
+**What has not been deployed or tested in AWS.** This code has never been applied to an AWS account. The following are therefore untested:
 
-**On every change:** GitHub Actions runs 8 plan guard tests, Terraform mock tests, TFLint, Trivy and Gitleaks. [See the results](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
+- Creating the network and delivering logs.
+- GitHub access to AWS (OIDC). The plan and deployment workflows have no recorded runs.
+- Recovering the state and the logs.
 
-| Evidence scope | Recorded result |
-|---|---|
-| [Public source baseline](VALIDATION.md) | 5 historical Terraform mock cases. A separate Windows run passed all 8 current plan guard tests. Checkov recorded 103 passes and [14 findings](docs/SCAN-FINDINGS.md). |
-| Separate internal RC.5, Windows x64 | 20 Python tests, 14 simulated Terraform cases and 21 cryptographic checks. Checkov recorded 115 passes, 4 failures and zero skips. |
-| Outstanding validation | Regional GuardDuty coverage, workload security group attachments and Starter flow logging require review before the relevant integration. No live AWS acceptance or production sign-off. |
+**Other limits**
 
-The internal candidate has separate tooling and temporary exceptions. Its results do not certify this public tree. [Threat model](docs/THREAT-MODEL.md) · [Operations](docs/OPERATIONS.md) · [Architecture decisions](architecture/decisions/README.md)
+- It covers one account and one Region per state. It does not organize several accounts.
+- GuardDuty's regional coverage, each application's security groups and whether Starter needs traffic logs must be reviewed.
+- The deployment scripts have not been run on Windows or Linux.
+- It does not guarantee compliance with any standard.
 
-## Delivery and commercial enquiries
+**Costs and safety.** The tests on your computer create no AWS charges. Deploying this foundation would create charges for the account owner, and a budget alert warns but does not stop spending. Keep credentials, account identifiers, plans and state files private. [Security](SECURITY.md)
 
-[Review the proposed pilot](COMMERCIAL-BRIEF.md) for one account and Region. Include your intended workload, audit objectives and budget range. Keep credentials, account IDs, plans and state files private.
+[Full validation record](VALIDATION.md)
 
-[Discuss an architecture review](mailto:emanuelgm1998@gmail.com) · [License status](LICENSE)
+## Contact
 
-## Author and credentials
+**Next step: a review of your AWS account foundation.** It can start with one account and one Region. The result can be a proposed configuration, a map of owners and a list of what is left to resolve. [Write to ask for a review](mailto:emanuelgm1998@gmail.com) and say which application you will add, what audit records you need and your monthly budget.
+
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/releases/tag/v1.0.0-candidate)
+
+**License.** [Evaluation only](LICENSE). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
+
+## Author
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -88,6 +132,6 @@ The internal candidate has separate tooling and temporary exceptions. Its result
 
 <div align="center">
 
-[Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [02 DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) →
+More demonstrations: [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) &nbsp;·&nbsp; [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
 
 </div>

@@ -13,4 +13,4 @@ A template engagement delivers source, workflows, operators' scripts, diagrams, 
 
 Customer requirements include an AWS account owner, chosen Region and DNS/network plan, designated AWS and GitHub administrators, cost approval, access model and a security acceptance process. Multi-account operation, workload deployments and enterprise log archive integration require separate scope. Estimate effort after inventory and review the [deployment guide](DEPLOYMENT.md) and [validation report](../VALIDATION.md).
 
-Release readiness depends on greater integration assurance and owner-approved licensing. See [license status](../LICENSE).
+Release readiness depends on greater integration assurance. The public code is under an [evaluation license](../LICENSE); commercial use requires a written agreement.

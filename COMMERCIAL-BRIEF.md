@@ -1,37 +1,46 @@
-# AWS Secure Cloud Foundation — commercial brief
+# AWS Secure Cloud Foundation — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## Business decision
+For teams that will run applications in an AWS account and want to organize the network, permissions and logs first.
 
-**Standardize one AWS account and Region before application teams add workloads.**
+## What the pilot helps you decide
 
-Platform leads and cloud consultants who need a reviewable network, identity and audit baseline.
+**What foundation does this account need before the first application?**
 
-## Proposed pilot
+1. We choose one account, one Region and a starting level.
+2. We review which security services already exist, to avoid duplicates.
+3. We define the network, permissions, logs and monthly cost.
+4. We decide which findings to fix and which to accept.
 
-Select one account, one Region and one profile. Map existing security services before deciding which controls this stack should own.
+## What you receive
 
-The buyer supplies the target account and Region, existing network/security ownership, audit requirements and a monthly operating-cost ceiling. Agree scope and deliverables before changing the buyer's environment.
-
-| Pilot deliverable | Content to agree |
+| Deliverable | It is complete when |
 | --- | --- |
-| Environment configuration | Profile inputs, CIDRs, zones, state keys and explicit cost selections |
-| Ownership map | Resources created by the foundation versus services retained by the buyer |
-| Acceptance record | Local validation, findings disposition and an authorized deployment/recovery plan |
+| Proposed configuration | It includes network, permissions, logs and estimated monthly cost |
+| Map of owners | Every resource has an owner, including the ones that already existed |
+| List of open items | Each finding is fixed or has a written decision |
 
-## Available evidence and remaining acceptance
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-Implemented bootstrap/environment Terraform, reusable modules, three profiles and operating runbooks. The historical suite passed five Terraform mock cases. All eight current plan guard tests passed on Windows. Checkov recorded 14 unresolved findings. Live AWS deployment remains untested. [Review the technical record](README.md#security-and-assurance).
+## What I need from you
 
-**Proposed criteria for the buyer's environment:** The selected profile validates; ownership conflicts are resolved; recorded findings are remediated or explicitly accepted by the buyer; authorized deployment confirms network, log delivery and state recovery behavior.
+- The Region and the type of application you will run.
+- The logs your audit requires.
+- A monthly spending limit.
 
-## Scope boundaries
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-One commercial AWS account and Region per state. Multi-account landing-zone orchestration, application hosting and workload-specific policies require separate implementation.
+## What is tested and what is not
 
-The buyer controls accounts, data, credentials and authorizations. Agree operational ownership, AWS and third-party costs, recovery and defect handling. The repository's existing license governs current rights; professional services, hosting and support require separate terms. This brief sets no price or SLA and guarantees no savings or compliance outcome.
+In GitHub Actions, eight plan guard tests and five Terraform mock tests pass. Nothing has been deployed to AWS. Checkov keeps [14 documented findings](docs/SCAN-FINDINGS.md). [Validation record](VALIDATION.md)
 
-## Scope a review
+## What is not included
 
-[Contact Griffin](mailto:emanuelgm1998@gmail.com) with the workload type, operating constraints and desired acceptance evidence. Do not include private infrastructure data.
+Organizing several accounts, hosting applications and the policies specific to each one. Deployment to your account is agreed separately.
+
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
+
+## Next step
+
+[Contact Emanuel González Michea](mailto:emanuelgm1998@gmail.com) and include which application you will run, what audit you need and your monthly budget.

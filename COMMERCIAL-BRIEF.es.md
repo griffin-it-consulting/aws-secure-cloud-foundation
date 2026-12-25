@@ -1,37 +1,46 @@
-# AWS Secure Cloud Foundation — ficha comercial
+# AWS Secure Cloud Foundation — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## Decisión de negocio
+Para equipos que van a poner aplicaciones en una cuenta de AWS y quieren ordenar antes la red, los permisos y los registros.
 
-**Estandarizar una cuenta y región AWS antes de incorporar aplicaciones.**
+## Qué decides con el piloto
 
-Responsables de plataforma y consultores que necesitan una base revisable de red, identidad y auditoría.
+**¿Qué base necesita esta cuenta antes de la primera aplicación?**
 
-## Piloto propuesto
+1. Elegimos una cuenta, una región y un nivel de partida.
+2. Revisamos qué servicios de seguridad ya existen, para no duplicarlos.
+3. Definimos la red, los permisos, los registros y el costo mensual.
+4. Decidimos qué hallazgos corregir y cuáles aceptar.
 
-Seleccionar una cuenta, una región y un perfil. Inventariar los servicios de seguridad existentes antes de decidir cuáles administrará el stack.
+## Qué recibes
 
-El comprador aporta la cuenta y región destino, los responsables de red y seguridad, los requisitos de auditoría y un límite mensual de costo operativo. El alcance y los entregables se acuerdan antes de intervenir su entorno.
-
-| Entregable del piloto | Contenido que debe acordarse |
+| Entregable | Está completo cuando |
 | --- | --- |
-| Configuración de entorno | Entradas del perfil, CIDR, zonas, claves de estado y selección explícita de costos |
-| Mapa de propiedad | Recursos creados por la base y servicios que conserva el comprador |
-| Registro de aceptación | Validación local, tratamiento de hallazgos y plan autorizado de despliegue y recuperación |
+| Configuración propuesta | Incluye red, permisos, registros y costo mensual estimado |
+| Mapa de responsables | Cada recurso tiene un dueño, también los que ya existían |
+| Lista de pendientes | Cada hallazgo está corregido o tiene una decisión escrita |
 
-## Evidencia disponible y aceptación pendiente
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-Terraform de bootstrap y entorno, módulos reutilizables, tres perfiles y guías operativas implementados. La validación histórica incluye cinco pruebas Terraform simuladas. Los ocho casos actuales del control de planes pasaron en Windows. Checkov mantiene 14 hallazgos sin resolver. El despliegue AWS real no está probado. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
+## Qué necesito de ti
 
-**Criterios propuestos para el entorno del comprador:** El perfil seleccionado valida; los conflictos de propiedad quedan resueltos; los hallazgos se corrigen o el comprador los acepta explícitamente; el despliegue autorizado comprueba red, entrega de logs y recuperación del estado.
+- La región y el tipo de aplicación que vas a poner.
+- Los registros que exige tu auditoría.
+- Un límite de gasto mensual.
 
-## Límites del alcance
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-Una cuenta AWS comercial y una región por estado. La orquestación de una landing zone multicuenta, el alojamiento de aplicaciones y las políticas específicas de workloads requieren implementación adicional.
+## Qué está probado y qué no
 
-El comprador conserva el control de cuentas, datos, credenciales y autorizaciones. Deben acordarse responsables, costos AWS y de terceros, recuperación y tratamiento de defectos. La licencia vigente del repositorio determina los derechos actuales; servicios profesionales, hosting y soporte requieren términos separados. Este documento no fija precios, SLA ni garantiza ahorros o cumplimiento.
+En GitHub Actions pasan ocho pruebas del control de planes y cinco pruebas de Terraform simuladas. Nada se ha desplegado en AWS. Checkov mantiene [14 hallazgos documentados](docs/SCAN-FINDINGS.md). [Registro de validación](VALIDATION.md)
 
-## Solicitar revisión
+## Qué queda fuera
 
-[Contacta a Griffin](mailto:emanuelgm1998@gmail.com) con el tipo de carga, las restricciones operativas y la evidencia deseada. Evita incluir datos privados de infraestructura.
+La organización de varias cuentas, el alojamiento de aplicaciones y las políticas propias de cada una. El despliegue en tu cuenta se acuerda aparte.
+
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
+
+## Siguiente paso
+
+[Contacta a Emanuel González Michea](mailto:emanuelgm1998@gmail.com) e indica qué aplicación vas a poner, qué auditoría necesitas y tu presupuesto mensual.
