@@ -1,6 +1,6 @@
 # Engineering validation
 
-**Checkov reports 14 open findings. Live deployment was not tested.** The release remains conditional on security acceptance, the customer IAM and GitHub setup, and licensing approval.
+**Checkov reports 14 open findings. Live deployment was not tested.** The release remains conditional on security acceptance and the customer IAM and GitHub setup.
 
 ## Hosted checks — 2026-12-25
 
