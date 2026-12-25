@@ -1,6 +1,12 @@
 # Engineering validation
 
-**Engineering candidate. Checkov gate failed. Live deployment was not tested.** The release remains conditional on security acceptance, the customer IAM and GitHub setup, and licensing approval.
+**Checkov reports 14 open findings. Live deployment was not tested.** The release remains conditional on security acceptance, the customer IAM and GitHub setup, and licensing approval.
+
+## Hosted checks — 2026-12-24
+
+On Ubuntu, [Terraform CI](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914785) passed 8 plan guard tests and five Terraform mock tests, plus formatting, linting and documentation checks. The [security scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51613914757) reported no Trivy findings at HIGH/CRITICAL, no Gitleaks leaks, and 103 passed and 14 failed Checkov checks. The plan and deployment workflows have no recorded runs.
+
+## Local checks — 2026-12-03
 
 The [validation transcript](evidence/validation.txt) contains exact commands, integer exit codes and actual output. The final suite ran on Windows x64 on December 3, 2026, with Terraform 1.17.1 and AWS provider 6.28.0. AWS credential paths were redirected and instance metadata access was disabled. No AWS resources, OIDC sessions or deployment operations were used.
 
@@ -25,7 +31,7 @@ The [validation transcript](evidence/validation.txt) contains exact commands, in
 
 ## Failed
 
-Checkov exited 1 with 103 passed, 14 failed and zero skipped. The remaining rules cover audit completeness, same-Region retention, optional CloudWatch/notification paths and workload-owned group attachments. The CI gate retains the failure. [Rule-by-rule dispositions](docs/SCAN-FINDINGS.md)
+Checkov exited 1 with 103 passed, 14 failed and zero skipped. The remaining rules cover audit completeness, same-Region retention, optional CloudWatch/notification paths and workload-owned group attachments. GitHub Actions publishes this result but does not block on it: `scripts/security-tools.sh` runs Checkov with `--soft-fail`. [Rule-by-rule dispositions](docs/SCAN-FINDINGS.md)
 
 ## Not executed
 
@@ -56,7 +62,3 @@ The modeled monthly subtotals for us-east-1 are **$0.03 Starter**, **$6.64 Profe
 - Five editable diagrams, a product banner, decision and threat records, examples for six optional workload integrations, and customer documentation and evidence.
 
 Before enabling deployment, approve the scanner deviations or remediate the affected controls, confirm account-level ownership, provision restricted customer policies and artifact recipient keys, and verify GitHub branch and environment protections. Follow the [deployment runbook](docs/DEPLOYMENT.md) in an authorized session and judge first-run service delivery against the [operations runbook](docs/OPERATIONS.md).
-
-## Engineering assessment
-
-Self-assessment **82/100**. Architecture and reliability 22/25 for modular two-AZ design and regional recovery dependencies. Security 18/25 for scoped identities, encryption and documented Checkov failures. Automation 18/20 for offline checks, plan guards and a protected encrypted handoff with hosted execution pending. Verification 15/20 for executed static and mock checks with a failing policy gate and no live evidence. Documentation and commercial readiness 9/10, with owner licensing pending. This score is an engineering judgment and derives its validation claims from the recorded runs above.

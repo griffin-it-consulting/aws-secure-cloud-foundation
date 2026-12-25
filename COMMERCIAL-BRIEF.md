@@ -22,7 +22,7 @@ The buyer supplies the target account and Region, existing network/security owne
 
 ## Available evidence and remaining acceptance
 
-Implemented bootstrap/environment Terraform, reusable modules, three profiles and operating runbooks. The historical suite passed five Terraform mock cases. All eight current plan guard tests passed on Windows. Checkov recorded 14 unresolved findings. Live AWS deployment remains untested. [Review the technical record](README.md#security-and-assurance).
+Implemented bootstrap/environment Terraform, reusable modules, three profiles and operating runbooks. Five Terraform mock tests and eight plan guard tests pass in GitHub Actions. Checkov recorded 14 unresolved findings. Live AWS deployment remains untested. [Review the technical record](README.md#scope).
 
 **Proposed criteria for the buyer's environment:** The selected profile validates; ownership conflicts are resolved; recorded findings are remediated or explicitly accepted by the buyer; authorized deployment confirms network, log delivery and state recovery behavior.
 

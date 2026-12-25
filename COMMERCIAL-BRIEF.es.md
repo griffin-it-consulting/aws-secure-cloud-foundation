@@ -22,7 +22,7 @@ El comprador aporta la cuenta y región destino, los responsables de red y segur
 
 ## Evidencia disponible y aceptación pendiente
 
-Terraform de bootstrap y entorno, módulos reutilizables, tres perfiles y guías operativas implementados. La validación histórica incluye cinco pruebas Terraform simuladas. Los ocho casos actuales del control de planes pasaron en Windows. Checkov mantiene 14 hallazgos sin resolver. El despliegue AWS real no está probado. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
+Terraform de bootstrap y entorno, módulos reutilizables, tres perfiles y guías operativas implementados. En GitHub Actions pasan cinco pruebas Terraform simuladas y ocho pruebas del control de planes. Checkov mantiene 14 hallazgos sin resolver. El despliegue AWS real no está probado. [Consultar el registro técnico](README.es.md#alcance).
 
 **Criterios propuestos para el entorno del comprador:** El perfil seleccionado valida; los conflictos de propiedad quedan resueltos; los hallazgos se corrigen o el comprador los acepta explícitamente; el despliegue autorizado comprueba red, entrega de logs y recuperación del estado.
 
