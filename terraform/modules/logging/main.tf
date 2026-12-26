@@ -52,6 +52,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "audit" {
       sse_algorithm     = var.kms_arn == null ? "AES256" : "aws:kms"
       kms_master_key_id = var.kms_arn
     }
+    blocked_encryption_types = ["SSE-C"]
   }
 }
 resource "aws_s3_bucket_lifecycle_configuration" "audit" {
