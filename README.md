@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -34,6 +34,44 @@ It is a network, permissions and logging foundation for one AWS account and one 
 | Can something be deleted by mistake? | A guard that rejects deletions and replacements in a normal deployment |
 | What will it cost? | A [monthly estimate](COST-ESTIMATION.md) per profile, with its assumptions |
 | What is still open? | [14 security findings](docs/SCAN-FINDINGS.md), explained one by one |
+
+## Tested in AWS
+
+**All four public access blocks were enabled on the audit bucket.** CloudShell also confirmed AWS KMS encryption and key rotation. The Professional profile ran without NAT. The alarm still showed `INSUFFICIENT_DATA`, so this check did not establish that it could trigger.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
+
+![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](assets/aws-test/01-despliegue-y-controles.png)
+
+[Full-size screenshot](assets/aws-test/01-despliegue-y-controles.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (10)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Network | A VPC with six subnets in two Availability Zones |
+| Audit | CloudTrail was active and delivered log files to the audit bucket |
+| Protection | Bucket encrypted with its own key, public access blocked and key rotation on |
+| Alarm | Configured for rejected traffic. Initial screenshot shows `INSUFFICIENT_DATA` |
+| Removal | 42 resources created and 42 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The post-deployment plan showed a pending S3 encryption change. The fix passed mock tests and still needs verification in AWS.
+
+- [VPC](assets/aws-test/02-red-vpc.png)
+- [Six subnets in two zones](assets/aws-test/03-subredes.png)
+- [CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png)
+- [Delivered log files](assets/aws-test/05-registros-entregados.png)
+- [Audit bucket](assets/aws-test/06-bucket-auditoria.png)
+- [Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png)
+- [Encryption key](assets/aws-test/08-clave-cifrado.png)
+- [CloudWatch alarm](assets/aws-test/09-alarma.png)
+- [Resource cleanup and final checks](assets/aws-test/10-eliminado.png)
+- [No buckets left](assets/aws-test/11-sin-buckets.png)
+
+</details>
 
 ## Try it
 
@@ -89,73 +127,6 @@ These are subtotals for us-east-1 at low usage, without NAT, using prices review
 
 </details>
 
-## Tested in AWS
-
-On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the Professional profile, with NAT turned off. It used fictitious data and is not a client project.
-
-| What was tested | Result |
-| --- | --- |
-| Network | A VPC with six subnets in two Availability Zones |
-| Audit | CloudTrail was active and delivered log files to the audit bucket |
-| Protection | Bucket encrypted with its own key, public access blocked and key rotation on |
-| Alarm | Created and active for rejected traffic |
-| Removal | 42 resources created and 42 deleted |
-
-**What the test corrected.** The test showed that Terraform always reported a pending change in the bucket encryption. This version declares the missing setting. That correction passes the simulated tests, but has not been applied in AWS.
-
-![Deployment and control checks](assets/aws-test/01-despliegue-y-controles.png)
-
-<div align="center"><sub>Deployment and control checks</sub></div>
-
-<details>
-<summary><b>All the console screenshots (11)</b></summary>
-
-The console is in Spanish. Grey boxes hide the account number and user.
-
-![VPC](assets/aws-test/02-red-vpc.png)
-
-<div align="center"><sub>VPC</sub></div>
-
-![Six subnets in two zones](assets/aws-test/03-subredes.png)
-
-<div align="center"><sub>Six subnets in two zones</sub></div>
-
-![CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png)
-
-<div align="center"><sub>CloudTrail trail</sub></div>
-
-![Delivered log files](assets/aws-test/05-registros-entregados.png)
-
-<div align="center"><sub>Delivered log files</sub></div>
-
-![Audit bucket](assets/aws-test/06-bucket-auditoria.png)
-
-<div align="center"><sub>Audit bucket</sub></div>
-
-![Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png)
-
-<div align="center"><sub>Public access blocked</sub></div>
-
-![Encryption key](assets/aws-test/08-clave-cifrado.png)
-
-<div align="center"><sub>Encryption key</sub></div>
-
-![CloudWatch alarm](assets/aws-test/09-alarma.png)
-
-<div align="center"><sub>CloudWatch alarm</sub></div>
-
-![Everything deleted. The two remaining log groups existed before the test](assets/aws-test/10-eliminado.png)
-
-<div align="center"><sub>Everything deleted. The two remaining log groups existed before the test</sub></div>
-
-![No buckets left](assets/aws-test/11-sin-buckets.png)
-
-<div align="center"><sub>No buckets left</sub></div>
-
-</details>
-
-It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The accounts, plans and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -194,7 +165,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

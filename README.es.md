@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -34,6 +34,44 @@ Es una base de red, permisos y registros para una cuenta y una región de AWS, e
 | ¿Se puede borrar algo por error? | Un control que rechaza eliminaciones y reemplazos en un despliegue normal |
 | ¿Cuánto costará? | Una [estimación mensual](COST-ESTIMATION.md) por perfil, con sus supuestos |
 | ¿Qué sigue pendiente? | [14 hallazgos de seguridad](docs/SCAN-FINDINGS.md), explicados uno por uno |
+
+## Probada en AWS
+
+**El bucket de auditoría tenía los cuatro bloqueos de acceso público activos.** CloudShell también confirmó el cifrado con AWS KMS y la rotación de la clave. El perfil Professional se probó sin NAT. La alarma aún indicaba `INSUFFICIENT_DATA`, por lo que esta captura no demuestra que se haya disparado.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
+
+![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)
+
+[Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (10)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Red | Una VPC con seis subredes en dos zonas de disponibilidad |
+| Auditoría | CloudTrail activo y con archivos de registro entregados en el bucket |
+| Protección | Bucket cifrado con su propia clave, acceso público bloqueado y rotación de clave activa |
+| Alarma | Configurada para tráfico rechazado. Estado observado en la captura inicial `INSUFFICIENT_DATA` |
+| Eliminación | 42 recursos creados y 42 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+El plan posterior al despliegue indicó un cambio pendiente en el cifrado de S3. La corrección se validó con pruebas simuladas y queda pendiente de verificación en AWS.
+
+- [Red VPC](assets/aws-test/02-red-vpc.png)
+- [Seis subredes en dos zonas](assets/aws-test/03-subredes.png)
+- [Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png)
+- [Registros entregados](assets/aws-test/05-registros-entregados.png)
+- [Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png)
+- [Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png)
+- [Clave de cifrado](assets/aws-test/08-clave-cifrado.png)
+- [Alarma de CloudWatch](assets/aws-test/09-alarma.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/10-eliminado.png)
+- [Sin buckets](assets/aws-test/11-sin-buckets.png)
+
+</details>
 
 ## Pruébala
 
@@ -89,73 +127,6 @@ Son subtotales para us-east-1 con uso bajo, sin NAT y con precios revisados el 3
 
 </details>
 
-## Probada en AWS
-
-El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió el perfil Professional, sin NAT. Usó datos ficticios y no es un proyecto de un cliente.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Red | Una VPC con seis subredes en dos zonas de disponibilidad |
-| Auditoría | CloudTrail activo y con archivos de registro entregados en el bucket |
-| Protección | Bucket cifrado con su propia clave, acceso público bloqueado y rotación de clave activa |
-| Alarma | Creada y activa para el tráfico rechazado |
-| Eliminación | 42 recursos creados y 42 eliminados |
-
-**Qué corrigió la prueba.** La prueba mostró que Terraform siempre indicaba un cambio pendiente en el cifrado del bucket. Esta versión declara el ajuste que faltaba. Esa corrección pasa las pruebas simuladas, pero no se ha aplicado en AWS.
-
-![Despliegue y comprobación de controles](assets/aws-test/01-despliegue-y-controles.png)
-
-<div align="center"><sub>Despliegue y comprobación de controles</sub></div>
-
-<details>
-<summary><b>Todos los pantallazos de la consola (11)</b></summary>
-
-Los recuadros grises ocultan el número de cuenta y el usuario.
-
-![Red VPC](assets/aws-test/02-red-vpc.png)
-
-<div align="center"><sub>Red VPC</sub></div>
-
-![Seis subredes en dos zonas](assets/aws-test/03-subredes.png)
-
-<div align="center"><sub>Seis subredes en dos zonas</sub></div>
-
-![Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png)
-
-<div align="center"><sub>Auditoría de CloudTrail</sub></div>
-
-![Registros entregados](assets/aws-test/05-registros-entregados.png)
-
-<div align="center"><sub>Registros entregados</sub></div>
-
-![Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png)
-
-<div align="center"><sub>Bucket de auditoría</sub></div>
-
-![Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png)
-
-<div align="center"><sub>Acceso público bloqueado</sub></div>
-
-![Clave de cifrado](assets/aws-test/08-clave-cifrado.png)
-
-<div align="center"><sub>Clave de cifrado</sub></div>
-
-![Alarma de CloudWatch](assets/aws-test/09-alarma.png)
-
-<div align="center"><sub>Alarma de CloudWatch</sub></div>
-
-![Todo eliminado. Los dos grupos de registros que quedan existían antes de la prueba](assets/aws-test/10-eliminado.png)
-
-<div align="center"><sub>Todo eliminado. Los dos grupos de registros que quedan existían antes de la prueba</sub></div>
-
-![Sin buckets](assets/aws-test/11-sin-buckets.png)
-
-<div align="center"><sub>Sin buckets</sub></div>
-
-</details>
-
-Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](VALIDATION.md#aws-test--2026-12-26)
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Las cuentas, planes y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -194,7 +165,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
