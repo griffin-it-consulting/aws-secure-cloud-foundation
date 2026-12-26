@@ -1,6 +1,31 @@
 # Engineering validation
 
-**Checkov reports 14 open findings. Live deployment was not tested.** The release remains conditional on security acceptance and the customer IAM and GitHub setup.
+**Checkov reports 14 open findings. The Professional profile was deployed once in AWS, for a short test.** The release remains conditional on security acceptance and the customer IAM and GitHub setup.
+
+## AWS test — 2026-12-26
+
+Commit `956248a` was deployed with Terraform from AWS CloudShell in the author's own account, in us-east-1, then tested and deleted the same day. The test covered the Professional profile, with NAT turned off. 42 resources were created and 42 deleted.
+
+**Differences from the published code.** The test copy used local state and turned off the deletion protections so that everything could be removed.
+
+| What was tested | Result |
+| --- | --- |
+| Network | A VPC with six subnets in two Availability Zones |
+| Audit | CloudTrail was active and delivered log files to the audit bucket |
+| Protection | Bucket encrypted with its own key, public access blocked and key rotation on |
+| Alarm | Created and active for rejected traffic |
+| Removal | 42 resources created and 42 deleted |
+
+The test showed that Terraform always reported a pending change in the bucket encryption. This version declares the missing setting. That correction passes the simulated tests, but has not been applied in AWS.
+
+**Not tested in AWS**
+
+- The state bootstrap, the Starter and Enterprise profiles, or NAT.
+- Traffic logs with content: there were no machines generating traffic.
+- GitHub access to AWS (OIDC). The plan and deployment workflows have no recorded runs.
+- Recovering the state and the logs.
+
+Customer-managed KMS keys stayed scheduled for deletion for seven days, the minimum AWS allows. The cost of the test was not measured. [Screenshots](README.md#tested-in-aws)
 
 ## Hosted checks — 2026-12-25
 
@@ -35,7 +60,7 @@ Checkov exited 1 with 103 passed, 14 failed and zero skipped. The remaining rule
 
 ## Not executed
 
-- AWS API plans, live AWS integration, GitHub OIDC, hosted GitHub environment approval and deployment scripts. These require authorized customer infrastructure. No apply or destroy ran.
+- In this local run: AWS API plans and live AWS integration (see the AWS test above). In any run: GitHub OIDC, hosted GitHub environment approval and deployment scripts. These require authorized customer infrastructure.
 - Gitleaks history mode. The delivered directory has no Git history.
 - Failure drills, AWS service delivery, policy simulation for customer roles and workload verification. These belong to a future authorized engagement.
 

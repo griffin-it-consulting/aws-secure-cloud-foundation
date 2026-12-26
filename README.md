@@ -89,6 +89,73 @@ These are subtotals for us-east-1 at low usage, without NAT, using prices review
 
 </details>
 
+## Tested in AWS
+
+On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the Professional profile, with NAT turned off. It used fictitious data and is not a client project.
+
+| What was tested | Result |
+| --- | --- |
+| Network | A VPC with six subnets in two Availability Zones |
+| Audit | CloudTrail was active and delivered log files to the audit bucket |
+| Protection | Bucket encrypted with its own key, public access blocked and key rotation on |
+| Alarm | Created and active for rejected traffic |
+| Removal | 42 resources created and 42 deleted |
+
+**What the test corrected.** The test showed that Terraform always reported a pending change in the bucket encryption. This version declares the missing setting. That correction passes the simulated tests, but has not been applied in AWS.
+
+![Deployment and control checks](assets/aws-test/01-despliegue-y-controles.png)
+
+<div align="center"><sub>Deployment and control checks</sub></div>
+
+<details>
+<summary><b>All the console screenshots (11)</b></summary>
+
+The console is in Spanish. Grey boxes hide the account number and user.
+
+![VPC](assets/aws-test/02-red-vpc.png)
+
+<div align="center"><sub>VPC</sub></div>
+
+![Six subnets in two zones](assets/aws-test/03-subredes.png)
+
+<div align="center"><sub>Six subnets in two zones</sub></div>
+
+![CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png)
+
+<div align="center"><sub>CloudTrail trail</sub></div>
+
+![Delivered log files](assets/aws-test/05-registros-entregados.png)
+
+<div align="center"><sub>Delivered log files</sub></div>
+
+![Audit bucket](assets/aws-test/06-bucket-auditoria.png)
+
+<div align="center"><sub>Audit bucket</sub></div>
+
+![Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png)
+
+<div align="center"><sub>Public access blocked</sub></div>
+
+![Encryption key](assets/aws-test/08-clave-cifrado.png)
+
+<div align="center"><sub>Encryption key</sub></div>
+
+![CloudWatch alarm](assets/aws-test/09-alarma.png)
+
+<div align="center"><sub>CloudWatch alarm</sub></div>
+
+![Everything deleted. The two remaining log groups existed before the test](assets/aws-test/10-eliminado.png)
+
+<div align="center"><sub>Everything deleted. The two remaining log groups existed before the test</sub></div>
+
+![No buckets left](assets/aws-test/11-sin-buckets.png)
+
+<div align="center"><sub>No buckets left</sub></div>
+
+</details>
+
+It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The accounts, plans and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -97,9 +164,10 @@ These are subtotals for us-east-1 at low usage, without NAT, using prices review
 
 **What is still open.** Checkov, a security scanner for Terraform, records 103 passed and [14 failed](docs/SCAN-FINDINGS.md) checks. GitHub Actions shows that result but does not block changes because of it. Before using this foundation, each finding must be fixed or accepted.
 
-**What has not been deployed or tested in AWS.** This code has never been applied to an AWS account. The following are therefore untested:
+**What has not been tested in AWS**
 
-- Creating the network and delivering logs.
+- The state bootstrap, the Starter and Enterprise profiles, or NAT.
+- Traffic logs with content: there were no machines generating traffic.
 - GitHub access to AWS (OIDC). The plan and deployment workflows have no recorded runs.
 - Recovering the state and the logs.
 
