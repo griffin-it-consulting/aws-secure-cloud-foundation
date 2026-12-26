@@ -33,7 +33,7 @@ Do not send passwords, access keys or customer data. You keep control of your ac
 
 ## What is tested and what is not
 
-In GitHub Actions, eight plan guard tests and five Terraform mock tests pass. Nothing has been deployed to AWS. Checkov keeps [14 documented findings](docs/SCAN-FINDINGS.md). [Validation record](VALIDATION.md)
+In GitHub Actions, eight plan guard tests and five Terraform mock tests pass. The Professional profile was deployed once in the author's AWS account, tested and deleted the same day. Checkov keeps [14 documented findings](docs/SCAN-FINDINGS.md). [Validation record](VALIDATION.md)
 
 ## What is not included
 

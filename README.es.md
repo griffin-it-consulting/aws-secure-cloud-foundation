@@ -89,6 +89,73 @@ Son subtotales para us-east-1 con uso bajo, sin NAT y con precios revisados el 3
 
 </details>
 
+## Probada en AWS
+
+El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió el perfil Professional, sin NAT. Usó datos ficticios y no es un proyecto de un cliente.
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Red | Una VPC con seis subredes en dos zonas de disponibilidad |
+| Auditoría | CloudTrail activo y con archivos de registro entregados en el bucket |
+| Protección | Bucket cifrado con su propia clave, acceso público bloqueado y rotación de clave activa |
+| Alarma | Creada y activa para el tráfico rechazado |
+| Eliminación | 42 recursos creados y 42 eliminados |
+
+**Qué corrigió la prueba.** La prueba mostró que Terraform siempre indicaba un cambio pendiente en el cifrado del bucket. Esta versión declara el ajuste que faltaba. Esa corrección pasa las pruebas simuladas, pero no se ha aplicado en AWS.
+
+![Despliegue y comprobación de controles](assets/aws-test/01-despliegue-y-controles.png)
+
+<div align="center"><sub>Despliegue y comprobación de controles</sub></div>
+
+<details>
+<summary><b>Todos los pantallazos de la consola (11)</b></summary>
+
+Los recuadros grises ocultan el número de cuenta y el usuario.
+
+![Red VPC](assets/aws-test/02-red-vpc.png)
+
+<div align="center"><sub>Red VPC</sub></div>
+
+![Seis subredes en dos zonas](assets/aws-test/03-subredes.png)
+
+<div align="center"><sub>Seis subredes en dos zonas</sub></div>
+
+![Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png)
+
+<div align="center"><sub>Auditoría de CloudTrail</sub></div>
+
+![Registros entregados](assets/aws-test/05-registros-entregados.png)
+
+<div align="center"><sub>Registros entregados</sub></div>
+
+![Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png)
+
+<div align="center"><sub>Bucket de auditoría</sub></div>
+
+![Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png)
+
+<div align="center"><sub>Acceso público bloqueado</sub></div>
+
+![Clave de cifrado](assets/aws-test/08-clave-cifrado.png)
+
+<div align="center"><sub>Clave de cifrado</sub></div>
+
+![Alarma de CloudWatch](assets/aws-test/09-alarma.png)
+
+<div align="center"><sub>Alarma de CloudWatch</sub></div>
+
+![Todo eliminado. Los dos grupos de registros que quedan existían antes de la prueba](assets/aws-test/10-eliminado.png)
+
+<div align="center"><sub>Todo eliminado. Los dos grupos de registros que quedan existían antes de la prueba</sub></div>
+
+![Sin buckets](assets/aws-test/11-sin-buckets.png)
+
+<div align="center"><sub>Sin buckets</sub></div>
+
+</details>
+
+Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](VALIDATION.md#aws-test--2026-12-26)
+
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Las cuentas, planes y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -97,9 +164,10 @@ Son subtotales para us-east-1 con uso bajo, sin NAT y con precios revisados el 3
 
 **Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 103 comprobaciones aprobadas y [14 fallidas](docs/SCAN-FINDINGS.md). GitHub Actions muestra ese resultado, pero no bloquea los cambios por él. Antes de usar esta base, hay que corregir o aceptar cada hallazgo.
 
-**Qué no se ha desplegado ni probado en AWS.** Este código nunca se ha aplicado en una cuenta de AWS. Por eso no se ha probado:
+**Qué no se ha probado en AWS**
 
-- La creación de la red ni la entrega de registros.
+- El bootstrap del estado, los perfiles Starter y Enterprise ni el NAT.
+- Registros de tráfico con contenido: no había máquinas que generaran tráfico.
 - El acceso de GitHub a AWS (OIDC). Los workflows de plan y despliegue no tienen ejecuciones registradas.
 - La recuperación del estado y de los registros.
 

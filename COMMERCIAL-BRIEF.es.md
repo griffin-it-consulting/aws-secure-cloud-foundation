@@ -33,7 +33,7 @@ No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el
 
 ## Qué está probado y qué no
 
-En GitHub Actions pasan ocho pruebas del control de planes y cinco pruebas de Terraform simuladas. Nada se ha desplegado en AWS. Checkov mantiene [14 hallazgos documentados](docs/SCAN-FINDINGS.md). [Registro de validación](VALIDATION.md)
+En GitHub Actions pasan ocho pruebas del control de planes y cinco pruebas de Terraform simuladas. El perfil Professional se desplegó una vez en una cuenta de AWS del autor, se probó y se eliminó el mismo día. Checkov mantiene [14 hallazgos documentados](docs/SCAN-FINDINGS.md). [Registro de validación](VALIDATION.md)
 
 ## Qué queda fuera
 

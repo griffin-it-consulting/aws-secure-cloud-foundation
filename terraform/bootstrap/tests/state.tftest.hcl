@@ -19,6 +19,10 @@ run "state_baseline" {
     error_message = "All S3 public-access flags must be enabled."
   }
   assert {
+    condition     = join(",", one(aws_s3_bucket_server_side_encryption_configuration.state.rule).blocked_encryption_types) == "SSE-C"
+    error_message = "The state bucket must declare the blocked encryption type, or every plan shows a change."
+  }
+  assert {
     condition     = one(one(aws_s3_bucket_server_side_encryption_configuration.state.rule).apply_server_side_encryption_by_default).sse_algorithm == "aws:kms" && join(",", keys(output.github_roles)) == "starter"
     error_message = "Bootstrap must support an explicit state KMS key and scoped role pair."
   }
