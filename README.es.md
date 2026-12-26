@@ -45,6 +45,10 @@ Es una base de red, permisos y registros para una cuenta y una región de AWS, e
 
 [Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Validación de Terraform y pruebas del control de planes](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
 <details>
 <summary><b>Resultados y capturas adicionales (10)</b></summary>
 
@@ -99,11 +103,17 @@ Verás ocho pruebas con planes ficticios. Una creación normal pasa. Un plan que
 
 ## Arquitectura
 
-![Base regional de AWS: red, permisos, registros y estado](architecture/diagrams/high-level.es.svg)
+![Registro de auditoría. Cuenta AWS → CloudTrail → Amazon S3. Telemetría configurada · sin tráfico de prueba. VPC Flow Logs → CloudWatch Logs → CloudWatch.](assets/architecture-es.svg)
+
+**¿Se entregaron los registros?** Los objetos de CloudTrail llegaron a S3. La alarma de tráfico opera por separado y su estado inicial fue `INSUFFICIENT_DATA`.
+
+**Próxima validación.** Generar tráfico de prueba autorizado y comprobar el registro, la métrica y la transición de la alarma en la misma ventana.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Código](terraform/modules/logging/main.tf) · [Monitoreo](terraform/modules/monitoring/main.tf) · [Ver captura relacionada](assets/aws-test/05-registros-entregados.png)
 
 La red usa dos zonas de disponibilidad y tres capas. Las rutas de la capa de datos no incluyen salida predeterminada a Internet. El historial de Terraform se guarda aparte, para conservarlo aunque se retire el entorno.
 
-[Arquitectura y cinco diagramas](architecture/ARCHITECTURE.es.md) · [Decisiones de diseño](architecture/decisions/README.md) · [Modelo de amenazas](docs/THREAT-MODEL.md)
+[Arquitectura y cinco diagramas](architecture/ARCHITECTURE.es.md) · [Decisiones de diseño](architecture/decisions/README.md) · [Modelo de amenazas](docs/THREAT-MODEL.md) · [Vista general](architecture/diagrams/high-level.es.svg)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>

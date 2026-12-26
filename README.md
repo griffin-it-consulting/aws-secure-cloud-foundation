@@ -45,6 +45,10 @@ It is a network, permissions and logging foundation for one AWS account and one 
 
 [Full-size screenshot](assets/aws-test/01-despliegue-y-controles.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Terraform validation and plan guard tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
 <details>
 <summary><b>Results and supporting screenshots (10)</b></summary>
 
@@ -99,11 +103,17 @@ You will see eight tests with fictitious plans. A normal creation passes. A plan
 
 ## Architecture
 
-![Regional AWS foundation: network, permissions, logs and state](architecture/diagrams/high-level.svg)
+![Audit trail. AWS account → CloudTrail → Amazon S3. Telemetry configured · no test traffic. VPC Flow Logs → CloudWatch Logs → CloudWatch.](assets/architecture-en.svg)
+
+**Were the logs delivered?** CloudTrail delivered log objects to S3. The traffic alarm uses a separate path and initially reported `INSUFFICIENT_DATA`.
+
+**Next validation.** Generate authorized test traffic and verify the log entry, metric and alarm transition in the same window.
+
+[Architecture view](assets/architecture-en.svg) · [Source](terraform/modules/logging/main.tf) · [Monitoring](terraform/modules/monitoring/main.tf) · [Related screenshot](assets/aws-test/05-registros-entregados.png)
 
 The network uses two Availability Zones and three tiers. The data tier's routes include no default route to the Internet. Terraform's history is stored separately, so it survives if the environment is retired.
 
-[Architecture and five diagrams](architecture/ARCHITECTURE.md) · [Design decisions](architecture/decisions/README.md) · [Threat model](docs/THREAT-MODEL.md)
+[Architecture and five diagrams](architecture/ARCHITECTURE.md) · [Design decisions](architecture/decisions/README.md) · [Threat model](docs/THREAT-MODEL.md) · [Overview](architecture/diagrams/high-level.svg)
 
 <details>
 <summary><b>Technical details</b></summary>

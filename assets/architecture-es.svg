@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 482" width="1000" height="482" role="img" aria-labelledby="title desc">
+<title id="title">Cloud Foundation · Prueba en AWS</title>
+<desc id="desc">Registro de auditoría. Cuenta AWS → CloudTrail → Amazon S3. Telemetría configurada · sin tráfico de prueba. VPC Flow Logs → CloudWatch Logs → CloudWatch</desc>
+<rect width="1000" height="482" rx="16" fill="#0b1320"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<path d="M32 82H968" stroke="#2e3d51"/>
+<text x="32" y="54" font-size="32" font-weight="700" fill="#f5f7fb">Cloud Foundation</text>
+<text x="968" y="49" text-anchor="end" font-size="16" font-weight="600" letter-spacing="2" fill="#eebd6b">GF–01  /  ARQUITECTURA</text>
+<text x="32" y="122" font-size="20" font-weight="700" fill="#65dec7">01</text><text x="74" y="122" font-weight="600" font-size="20" fill="#dce6f3">Registro de auditoría</text>
+<g transform="translate(32 141)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M7 19H17C24 19 24 10 18 10C17 2 6 2 5 11C0 12 1 19 7 19Z" transform="translate(16 24)" stroke="#65dec7" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Cuenta AWS</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Eventos de gestión</text>
+</g>
+<g transform="translate(322 199)" stroke="#65dec7" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(358 141)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H15" transform="translate(16 24)" stroke="#65dec7" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">CloudTrail</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Entrega de registros</text>
+</g>
+<g transform="translate(648 199)" stroke="#65dec7" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(684 141)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M4 6C4 1 20 1 20 6S4 11 4 6V18C4 23 20 23 20 18V6M4 12C4 17 20 17 20 12" transform="translate(16 24)" stroke="#65dec7" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Amazon S3</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">KMS · Acceso restringido</text>
+</g>
+<text x="32" y="306" font-size="20" font-weight="700" fill="#f4bd66">02</text><text x="74" y="306" font-weight="600" font-size="20" fill="#dce6f3">Telemetría configurada · sin tráfico de prueba</text>
+<g transform="translate(32 325)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M3 6H18M14 2L18 6L14 10M21 18H6M10 14L6 18L10 22" transform="translate(16 24)" stroke="#f4bd66" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">VPC Flow Logs</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Tráfico rechazado</text>
+</g>
+<g transform="translate(322 383)" stroke="#f4bd66" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(358 325)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M4 4V20H21M9 15V11M14 15V5M19 15V8" transform="translate(16 24)" stroke="#f4bd66" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">CloudWatch Logs</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Filtro de métricas</text>
+</g>
+<g transform="translate(648 383)" stroke="#f4bd66" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(684 325)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M12 3L22 20H2ZM12 9V13M12 16V16.4" transform="translate(16 24)" stroke="#f4bd66" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">CloudWatch</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Datos insuficientes</text>
+</g>
+</g>
+</svg>
