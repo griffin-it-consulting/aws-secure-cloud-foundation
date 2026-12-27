@@ -18,16 +18,16 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
-![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)
+[![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/05-registros-entregados.png"><img alt="Registros entregados" width="400" src="assets/aws-test/05-registros-entregados.png"></a><br><sub>Registros entregados</sub></td>
-<td valign="top"><a href="assets/aws-test/10-eliminado.png"><img alt="Retiro de recursos y comprobaciones finales" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Retiro de recursos y comprobaciones finales</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/2"><img alt="Registros entregados" width="400" src="assets/aws-test/05-registros-entregados.png"></a><br><sub>Registros entregados · <a href="assets/aws-test/05-registros-entregados.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/3"><img alt="Retiro de recursos y comprobaciones finales" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Retiro de recursos y comprobaciones finales · <a href="assets/aws-test/10-eliminado.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Validación de Terraform y pruebas del control de planes](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
 
