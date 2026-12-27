@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS Secure Cloud Foundation" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS 01/07 · AWS Secure Cloud Foundation" width="100%"></a>
 
 # AWS Secure Cloud Foundation
 
-**Design a network and verify access to audit logs before deploying an application.**
+**How do you verify that audit logs reach a protected S3 bucket?**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-[Test evidence (11)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Español](README.es.md) · [Test evidence (11)](#tested-in-aws) · [Architecture](#architecture) · [Try it](#try-it) · [Scope](#scope) · [Contact](#contact)
 
 </div>
 
 ## Tested in AWS
 
+CloudTrail delivered logs to S3. The audit bucket had **all four public access blocks** enabled and used KMS encryption. [Screenshot](assets/aws-test/01-despliegue-y-controles.png)
+
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
-| Check | Evidence | Source |
-| --- | --- | --- |
-| Test | All four S3 public access blocks were enabled, with KMS encryption. | [Screenshot](assets/aws-test/01-despliegue-y-controles.png) |
-| Result | Six subnets across two zones. CloudTrail delivered logs to S3. | [Record](VALIDATION.md#aws-test--2026-12-26) |
-| Cleanup | 42 resources created and 42 removed with Terraform. | [Screenshot](assets/aws-test/10-eliminado.png) |
-| Security | Checkov, Trivy and Gitleaks. The reference report documents 14 failed Checkov checks. | [Scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Findings](docs/SCAN-FINDINGS.md) |
-| Limit | The alarm remained in INSUFFICIENT_DATA. Its trigger is unverified. | [Scope](#scope) |
+| Check | Observed result and evidence |
+| --- | --- |
+| **Network** | Six subnets across two Availability Zones. [Record](VALIDATION.md#aws-test--2026-12-26) |
+| **Cleanup** | 42 resources created and 42 removed with Terraform. [Screenshot](assets/aws-test/10-eliminado.png) |
+| **Security** | Checkov, Trivy and Gitleaks. The reference report documents 14 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Findings](docs/SCAN-FINDINGS.md) |
+
+> **Test boundary.** The alarm remained in `INSUFFICIENT_DATA`. Its trigger is unverified. [Scope](#scope)
 
 [Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
@@ -144,6 +146,8 @@ It is a network, permissions and logging foundation for one AWS account and one 
 
 ## Try it
 
+Run the Terraform plan guard tests locally to check how the guard handles deletions and replacements.
+
 <details>
 <summary><b>Run the local test step by step</b></summary>
 
@@ -173,6 +177,8 @@ You will see eight tests with fictitious plans. A normal creation passes. A plan
 
 ## Scope
 
+[Full validation record](VALIDATION.md) · Coverage, risks and open checks
+
 <details>
 <summary><b>Coverage, previous checks and limitations</b></summary>
 
@@ -198,28 +204,38 @@ You will see eight tests with fictitious plans. A normal creation passes. A plan
 
 **Costs and safety.** The tests on your computer create no AWS charges. Deploying this foundation would create charges for the account owner, and a budget alert warns but does not stop spending. Keep credentials, account identifiers, plans and state files private. [Security](SECURITY.md)
 
-[Full validation record](VALIDATION.md)
-
 </details>
 
 ## Contact
 
-**Next step: a review of your AWS account foundation.** It can start with one account and one Region. The result can be a proposed configuration, a map of owners and a list of what is left to resolve. [Write to ask for a review](mailto:emanuelgm1998@gmail.com) and say which application you will add, what audit records you need and your monthly budget.
+Choose an account, a Region and the logs your team needs to retain.
 
-Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+**[Request a review](https://griffin-it-consulting.github.io/?lang=en#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/releases/tag/v1.0.0-candidate)
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/releases/tag/v1.0.0-candidate)
 
 **License.** [Evaluation only](LICENSE). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
 ## Author
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=en)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-More demonstrations: [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) &nbsp;·&nbsp; [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
+**01 / 07** &nbsp; → &nbsp; [02 · DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform)
 
 </div>

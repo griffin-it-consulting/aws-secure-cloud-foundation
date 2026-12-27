@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS Secure Cloud Foundation" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS 01/07 · AWS Secure Cloud Foundation" width="100%"></a>
 
 # AWS Secure Cloud Foundation
 
-**Diseñar una red y comprobar quién puede acceder a los registros de auditoría antes de desplegar una aplicación.**
+**¿Cómo comprobar que los registros de auditoría llegan a un bucket de S3 protegido?**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-[Evidencia (11)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[English](README.md) · [Evidencia (11)](#probada-en-aws) · [Arquitectura](#arquitectura) · [Pruébala](#pruébala) · [Alcance](#alcance) · [Contacto](#contacto)
 
 </div>
 
 ## Probada en AWS
 
+CloudTrail entregó los registros en S3. El bucket de auditoría tenía activos **los cuatro bloqueos de acceso público** y usaba cifrado KMS. [Captura](assets/aws-test/01-despliegue-y-controles.png)
+
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
-| Control | Evidencia | Fuente |
-| --- | --- | --- |
-| Prueba | S3 tenía activos los cuatro bloqueos de acceso público y cifrado con KMS. | [Captura](assets/aws-test/01-despliegue-y-controles.png) |
-| Resultado | Seis subredes en dos zonas. CloudTrail entregó registros en S3. | [Registro](VALIDATION.md#aws-test--2026-12-26) |
-| Retiro | 42 recursos creados y 42 eliminados con Terraform. | [Captura](assets/aws-test/10-eliminado.png) |
-| Seguridad | Checkov, Trivy y Gitleaks. El informe de referencia documenta 14 comprobaciones fallidas en Checkov. | [Análisis](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Hallazgos](docs/SCAN-FINDINGS.md) |
-| Límite | La alarma seguía en INSUFFICIENT_DATA. Falta verificar su activación. | [Alcance](#alcance) |
+| Control | Resultado y evidencia |
+| --- | --- |
+| **Red** | Seis subredes en dos zonas de disponibilidad. [Registro](VALIDATION.md#aws-test--2026-12-26) |
+| **Retiro** | 42 recursos creados y 42 eliminados con Terraform. [Captura](assets/aws-test/10-eliminado.png) |
+| **Seguridad** | Checkov, Trivy y Gitleaks. El informe de referencia documenta 14 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+
+> **Límite de la prueba.** La alarma seguía en `INSUFFICIENT_DATA`. Falta verificar su activación. [Alcance](#alcance)
 
 [Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
@@ -144,6 +146,8 @@ Es una base de red, permisos y registros para una cuenta y una región de AWS, e
 
 ## Pruébala
 
+Ejecuta las pruebas locales del control de planes de Terraform para comprobar qué cambios de eliminación y reemplazo detecta.
+
 <details>
 <summary><b>Reproducir la prueba local paso a paso</b></summary>
 
@@ -173,6 +177,8 @@ Verás ocho pruebas con planes ficticios. Una creación normal pasa. Un plan que
 
 ## Alcance
 
+[Registro completo de validación](VALIDATION.md) · Cobertura, riesgos y comprobaciones pendientes
+
 <details>
 <summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
@@ -198,28 +204,38 @@ Verás ocho pruebas con planes ficticios. Una creación normal pasa. Un plan que
 
 **Costos y seguridad.** Las pruebas en tu computador no generan cargos de AWS. Desplegar esta base sí generaría cargos para el dueño de la cuenta, y una alerta de presupuesto avisa pero no detiene el gasto. Mantén en privado credenciales, identificadores de cuenta, planes y estados. [Seguridad](SECURITY.md)
 
-[Registro completo de validación](VALIDATION.md)
-
 </details>
 
 ## Contacto
 
-**Siguiente paso: una revisión de la base de tu cuenta de AWS.** Puede empezar con una cuenta y una región. El resultado puede ser una configuración propuesta, un mapa de responsables y una lista de lo que falta resolver. [Escribe para pedir una revisión](mailto:emanuelgm1998@gmail.com) e indica qué aplicación vas a poner, qué auditoría necesitas y tu presupuesto mensual.
+Elige una cuenta, una región y los registros que tu equipo necesita conservar.
 
-Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+**[Solicitar una revisión](https://griffin-it-consulting.github.io/?lang=es#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/releases/tag/v1.0.0-candidate)
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/releases/tag/v1.0.0-candidate)
 
 **Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
 ## Autor
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=es)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-Más demostraciones: [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
+**01 / 07** &nbsp; → &nbsp; [02 · DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md)
 
 </div>
