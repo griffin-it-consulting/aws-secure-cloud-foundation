@@ -4,7 +4,7 @@
 
 # AWS Secure Cloud Foundation
 
-**Agree on the network, permissions, logs and cost of your AWS account before you add the first application.**
+**Design a network and verify access to audit logs before deploying an application.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
@@ -14,11 +14,24 @@
 
 ## Tested in AWS
 
-**All four public access blocks were enabled on the audit bucket.** CloudShell also confirmed AWS KMS encryption and key rotation. The Professional profile ran without NAT. The alarm still showed `INSUFFICIENT_DATA`, so this check did not establish that it could trigger.
-
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | All four S3 public access blocks were enabled, with KMS encryption. | [Screenshot](assets/aws-test/01-despliegue-y-controles.png) |
+| Result | Six subnets across two zones. CloudTrail delivered logs to S3. | [Record](VALIDATION.md#aws-test--2026-12-26) |
+| Cleanup | 42 resources created and 42 removed with Terraform. | [Screenshot](assets/aws-test/10-eliminado.png) |
+| Security | Checkov, Trivy and Gitleaks. The reference report documents 14 failed Checkov checks. | [Scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Findings](docs/SCAN-FINDINGS.md) |
+| Limit | The alarm remained in INSUFFICIENT_DATA. Its trigger is unverified. | [Scope](#scope) |
+
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](assets/aws-test/01-despliegue-y-controles.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**All four public access blocks were enabled on the audit bucket.** CloudShell also confirmed AWS KMS encryption and key rotation. The Professional profile ran without NAT. The alarm still showed `INSUFFICIENT_DATA`, so this check did not establish that it could trigger.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/3"><img alt="Resource cleanup and final checks" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Resource cleanup and final checks · <a href="assets/aws-test/10-eliminado.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Full-size screenshot](assets/aws-test/01-despliegue-y-controles.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Terraform validation and plan guard tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -61,52 +65,18 @@ The post-deployment plan showed a pending S3 encryption change. The fix passed m
 
 </details>
 
-## The problem
+### GitHub Actions verification
 
-You are about to run applications in an AWS account. Before the first one, someone has to decide:
+[Automated checks](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180489) · [Security](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [19edde5](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/19edde5303553c16a87dc88ff28548278013e4a6)
 
-- What will be reachable from the Internet, and what stays isolated?
-- Who can review, apply or delete infrastructure?
-- Which records will exist if there is an incident?
-- What will each security control cost per month?
+<details>
+<summary><b>Reference run and methodology</b></summary>
 
-Changing these decisions once applications are running is usually harder than agreeing on them first.
+**GitHub Actions** · [Terraform validation and plan guard tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
 
-## What this demonstration delivers
+These checks deploy no resources. The CloudShell screenshot records a separate test.
 
-It is a network, permissions and logging foundation for one AWS account and one Region, written in Terraform so it can be reviewed before it is created.
-
-| Question | What you can look at |
-| --- | --- |
-| What is exposed? | A [network diagram](architecture/diagrams/network.svg) with public, private and isolated data tiers |
-| Who can change it? | [Separate permissions](docs/IAM-POLICIES.md) for planning and for deploying |
-| Can something be deleted by mistake? | A guard that rejects deletions and replacements in a normal deployment |
-| What will it cost? | A [monthly estimate](COST-ESTIMATION.md) per profile, with its assumptions |
-| What is still open? | [14 security findings](docs/SCAN-FINDINGS.md), explained one by one |
-
-## Try it
-
-Try the guard that protects against accidental deletions. It runs on your computer with Git and Python 3.10 or later. No AWS account is needed and nothing is created in AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
-cd aws-secure-cloud-foundation
-python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-```
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
-cd aws-secure-cloud-foundation
-python3 -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-```
-
-You will see eight tests with fictitious plans. A normal creation passes. A plan that replaces a resource is stopped. A deletion request cannot create or modify anything.
-
-**Do not run the deployment scripts to try it.** The repository contains scripts that can change real infrastructure. Read the [deployment guide](docs/DEPLOYMENT.md) first.
+</details>
 
 ## Architecture
 
@@ -144,7 +114,67 @@ These are subtotals for us-east-1 at low usage, without NAT, using prices review
 
 </details>
 
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
+
+## The problem
+
+You are about to run applications in an AWS account. Before the first one, someone has to decide:
+
+- What will be reachable from the Internet, and what stays isolated?
+- Who can review, apply or delete infrastructure?
+- Which records will exist if there is an incident?
+- What will each security control cost per month?
+
+Changing these decisions once applications are running is usually harder than agreeing on them first.
+
+## What this demonstration delivers
+
+It is a network, permissions and logging foundation for one AWS account and one Region, written in Terraform so it can be reviewed before it is created.
+
+| Question | What you can look at |
+| --- | --- |
+| What is exposed? | A [network diagram](architecture/diagrams/network.svg) with public, private and isolated data tiers |
+| Who can change it? | [Separate permissions](docs/IAM-POLICIES.md) for planning and for deploying |
+| Can something be deleted by mistake? | A guard that rejects deletions and replacements in a normal deployment |
+| What will it cost? | A [monthly estimate](COST-ESTIMATION.md) per profile, with its assumptions |
+| What is still open? | [14 security findings](docs/SCAN-FINDINGS.md), explained one by one |
+
+</details>
+
+## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
+
+Try the guard that protects against accidental deletions. It runs on your computer with Git and Python 3.10 or later. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
+cd aws-secure-cloud-foundation
+python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
+cd aws-secure-cloud-foundation
+python3 -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+```
+
+You will see eight tests with fictitious plans. A normal creation passes. A plan that replaces a resource is stopped. A deletion request cannot create or modify anything.
+
+**Do not run the deployment scripts to try it.** The repository contains scripts that can change real infrastructure. Read the [deployment guide](docs/DEPLOYMENT.md) first.
+
+</details>
+
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The accounts, plans and configurations are examples. They do not come from a client, and this repository reports no client results.
 
@@ -170,6 +200,8 @@ These are subtotals for us-east-1 at low usage, without NAT, using prices review
 
 [Full validation record](VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a review of your AWS account foundation.** It can start with one account and one Region. The result can be a proposed configuration, a map of owners and a list of what is left to resolve. [Write to ask for a review](mailto:emanuelgm1998@gmail.com) and say which application you will add, what audit records you need and your monthly budget.
@@ -182,7 +214,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

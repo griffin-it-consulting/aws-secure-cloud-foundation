@@ -4,7 +4,7 @@
 
 # AWS Secure Cloud Foundation
 
-**Acuerda la red, los permisos, los registros y el costo de tu cuenta de AWS antes de poner la primera aplicación.**
+**Diseñar una red y comprobar quién puede acceder a los registros de auditoría antes de desplegar una aplicación.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
@@ -14,11 +14,24 @@
 
 ## Probada en AWS
 
-**El bucket de auditoría tenía los cuatro bloqueos de acceso público activos.** CloudShell también confirmó el cifrado con AWS KMS y la rotación de la clave. El perfil Professional se probó sin NAT. La alarma aún indicaba `INSUFFICIENT_DATA`, por lo que esta captura no demuestra que se haya disparado.
-
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
+| Control | Evidencia | Fuente |
+| --- | --- | --- |
+| Prueba | S3 tenía activos los cuatro bloqueos de acceso público y cifrado con KMS. | [Captura](assets/aws-test/01-despliegue-y-controles.png) |
+| Resultado | Seis subredes en dos zonas. CloudTrail entregó registros en S3. | [Registro](VALIDATION.md#aws-test--2026-12-26) |
+| Retiro | 42 recursos creados y 42 eliminados con Terraform. | [Captura](assets/aws-test/10-eliminado.png) |
+| Seguridad | Checkov, Trivy y Gitleaks. El informe de referencia documenta 14 comprobaciones fallidas en Checkov. | [Análisis](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+| Límite | La alarma seguía en INSUFFICIENT_DATA. Falta verificar su activación. | [Alcance](#alcance) |
+
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation)
+
+<details>
+<summary><b>Resultados completos y capturas originales</b></summary>
+
+**El bucket de auditoría tenía los cuatro bloqueos de acceso público activos.** CloudShell también confirmó el cifrado con AWS KMS y la rotación de la clave. El perfil Professional se probó sin NAT. La alarma aún indicaba `INSUFFICIENT_DATA`, por lo que esta captura no demuestra que se haya disparado.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/3"><img alt="Retiro de recursos y comprobaciones finales" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Retiro de recursos y comprobaciones finales · <a href="assets/aws-test/10-eliminado.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Validación de Terraform y pruebas del control de planes](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Ver resultados y alcance de la prueba</b></summary>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -61,52 +65,18 @@ El plan posterior al despliegue indicó un cambio pendiente en el cifrado de S3.
 
 </details>
 
-## El problema
+### Verificación en GitHub Actions
 
-Vas a poner aplicaciones en una cuenta de AWS. Antes de la primera, alguien tiene que decidir:
+[Pruebas automatizadas](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180489) · [Seguridad](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [19edde5](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/19edde5303553c16a87dc88ff28548278013e4a6)
 
-- ¿Qué se podrá alcanzar desde Internet y qué quedará aislado?
-- ¿Quién puede revisar, aplicar o eliminar infraestructura?
-- ¿Qué registros quedarán si hay un incidente?
-- ¿Cuánto costará al mes cada control de seguridad?
+<details>
+<summary><b>Ejecución de referencia y metodología</b></summary>
 
-Corregir estas decisiones con aplicaciones ya funcionando suele ser más difícil que acordarlas antes.
+**GitHub Actions** · [Validación de Terraform y pruebas del control de planes](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
 
-## Qué entrega esta demostración
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
 
-Es una base de red, permisos y registros para una cuenta y una región de AWS, escrita en Terraform para revisarla antes de crearla.
-
-| Pregunta | Qué puedes revisar |
-| --- | --- |
-| ¿Qué queda expuesto? | [Diagrama de red](architecture/diagrams/network.es.svg) con capas pública, privada y aislada para datos |
-| ¿Quién puede cambiarla? | [Permisos separados](docs/IAM-POLICIES.md) para planificar y para desplegar |
-| ¿Se puede borrar algo por error? | Un control que rechaza eliminaciones y reemplazos en un despliegue normal |
-| ¿Cuánto costará? | Una [estimación mensual](COST-ESTIMATION.md) por perfil, con sus supuestos |
-| ¿Qué sigue pendiente? | [14 hallazgos de seguridad](docs/SCAN-FINDINGS.md), explicados uno por uno |
-
-## Pruébala
-
-Prueba el control que protege contra eliminaciones accidentales. Se ejecuta en tu computador con Git y Python 3.10 o posterior. No hace falta una cuenta de AWS y no se crea nada en AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
-cd aws-secure-cloud-foundation
-python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-```
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
-cd aws-secure-cloud-foundation
-python3 -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
-```
-
-Verás ocho pruebas con planes ficticios. Una creación normal pasa. Un plan que reemplaza un recurso se detiene. Una solicitud de eliminación no puede crear ni modificar nada.
-
-**No ejecutes los scripts de despliegue para probar.** El repositorio incluye scripts capaces de modificar infraestructura real. Lee antes la [guía de despliegue](docs/DEPLOYMENT.md).
+</details>
 
 ## Arquitectura
 
@@ -144,7 +114,67 @@ Son subtotales para us-east-1 con uso bajo, sin NAT y con precios revisados el 3
 
 </details>
 
+<details>
+<summary><b>Problema, decisiones y entregables</b></summary>
+
+## El problema
+
+Vas a poner aplicaciones en una cuenta de AWS. Antes de la primera, alguien tiene que decidir:
+
+- ¿Qué se podrá alcanzar desde Internet y qué quedará aislado?
+- ¿Quién puede revisar, aplicar o eliminar infraestructura?
+- ¿Qué registros quedarán si hay un incidente?
+- ¿Cuánto costará al mes cada control de seguridad?
+
+Corregir estas decisiones con aplicaciones ya funcionando suele ser más difícil que acordarlas antes.
+
+## Qué entrega esta demostración
+
+Es una base de red, permisos y registros para una cuenta y una región de AWS, escrita en Terraform para revisarla antes de crearla.
+
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿Qué queda expuesto? | [Diagrama de red](architecture/diagrams/network.es.svg) con capas pública, privada y aislada para datos |
+| ¿Quién puede cambiarla? | [Permisos separados](docs/IAM-POLICIES.md) para planificar y para desplegar |
+| ¿Se puede borrar algo por error? | Un control que rechaza eliminaciones y reemplazos en un despliegue normal |
+| ¿Cuánto costará? | Una [estimación mensual](COST-ESTIMATION.md) por perfil, con sus supuestos |
+| ¿Qué sigue pendiente? | [14 hallazgos de seguridad](docs/SCAN-FINDINGS.md), explicados uno por uno |
+
+</details>
+
+## Pruébala
+
+<details>
+<summary><b>Reproducir la prueba local paso a paso</b></summary>
+
+Prueba el control que protege contra eliminaciones accidentales. Se ejecuta en tu computador con Git y Python 3.10 o posterior. No hace falta una cuenta de AWS y no se crea nada en AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
+cd aws-secure-cloud-foundation
+python -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-secure-cloud-foundation.git
+cd aws-secure-cloud-foundation
+python3 -B -m unittest discover -s tests/unit -p test_plan_guard.py -v
+```
+
+Verás ocho pruebas con planes ficticios. Una creación normal pasa. Un plan que reemplaza un recurso se detiene. Una solicitud de eliminación no puede crear ni modificar nada.
+
+**No ejecutes los scripts de despliegue para probar.** El repositorio incluye scripts capaces de modificar infraestructura real. Lee antes la [guía de despliegue](docs/DEPLOYMENT.md).
+
+</details>
+
 ## Alcance
+
+<details>
+<summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
 **Esto es una demostración con datos ficticios.** Las cuentas, planes y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
@@ -170,6 +200,8 @@ Son subtotales para us-east-1 con uso bajo, sin NAT y con precios revisados el 3
 
 [Registro completo de validación](VALIDATION.md)
 
+</details>
+
 ## Contacto
 
 **Siguiente paso: una revisión de la base de tu cuenta de AWS.** Puede empezar con una cuenta y una región. El resultado puede ser una configuración propuesta, un mapa de responsables y una lista de lo que falta resolver. [Escribe para pedir una revisión](mailto:emanuelgm1998@gmail.com) e indica qué aplicación vas a poner, qué auditoría necesitas y tu presupuesto mensual.
@@ -182,7 +214,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
