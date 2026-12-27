@@ -8,9 +8,58 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia (11)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
+
+## Probada en AWS
+
+**El bucket de auditoría tenía los cuatro bloqueos de acceso público activos.** CloudShell también confirmó el cifrado con AWS KMS y la rotación de la clave. El perfil Professional se probó sin NAT. La alarma aún indicaba `INSUFFICIENT_DATA`, por lo que esta captura no demuestra que se haya disparado.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
+
+![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/05-registros-entregados.png"><img alt="Registros entregados" width="400" src="assets/aws-test/05-registros-entregados.png"></a><br><sub>Registros entregados</sub></td>
+<td valign="top"><a href="assets/aws-test/10-eliminado.png"><img alt="Retiro de recursos y comprobaciones finales" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Retiro de recursos y comprobaciones finales</sub></td>
+</tr>
+</table>
+
+[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Validación de Terraform y pruebas del control de planes](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
+<details>
+<summary><b>Ver resultados y alcance de la prueba</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Red | Una VPC con seis subredes en dos zonas de disponibilidad |
+| Auditoría | CloudTrail activo y con archivos de registro entregados en el bucket |
+| Protección | Bucket cifrado con su propia clave, acceso público bloqueado y rotación de clave activa |
+| Alarma | Configurada para tráfico rechazado. Estado observado en la captura inicial `INSUFFICIENT_DATA` |
+| Eliminación | 42 recursos creados y 42 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+El plan posterior al despliegue indicó un cambio pendiente en el cifrado de S3. La corrección se validó con pruebas simuladas y queda pendiente de verificación en AWS.
+
+**Más capturas**
+
+- [Red VPC](assets/aws-test/02-red-vpc.png)
+- [Seis subredes en dos zonas](assets/aws-test/03-subredes.png)
+- [Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png)
+- [Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png)
+- [Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png)
+- [Clave de cifrado](assets/aws-test/08-clave-cifrado.png)
+- [Alarma de CloudWatch](assets/aws-test/09-alarma.png)
+- [Sin buckets](assets/aws-test/11-sin-buckets.png)
+
+</details>
 
 ## El problema
 
@@ -34,48 +83,6 @@ Es una base de red, permisos y registros para una cuenta y una región de AWS, e
 | ¿Se puede borrar algo por error? | Un control que rechaza eliminaciones y reemplazos en un despliegue normal |
 | ¿Cuánto costará? | Una [estimación mensual](COST-ESTIMATION.md) por perfil, con sus supuestos |
 | ¿Qué sigue pendiente? | [14 hallazgos de seguridad](docs/SCAN-FINDINGS.md), explicados uno por uno |
-
-## Probada en AWS
-
-**El bucket de auditoría tenía los cuatro bloqueos de acceso público activos.** CloudShell también confirmó el cifrado con AWS KMS y la rotación de la clave. El perfil Professional se probó sin NAT. La alarma aún indicaba `INSUFFICIENT_DATA`, por lo que esta captura no demuestra que se haya disparado.
-
-26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
-
-![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)
-
-[Ampliar captura](assets/aws-test/01-despliegue-y-controles.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Validación de Terraform y pruebas del control de planes](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Resultados y capturas adicionales (10)</b></summary>
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Red | Una VPC con seis subredes en dos zonas de disponibilidad |
-| Auditoría | CloudTrail activo y con archivos de registro entregados en el bucket |
-| Protección | Bucket cifrado con su propia clave, acceso público bloqueado y rotación de clave activa |
-| Alarma | Configurada para tráfico rechazado. Estado observado en la captura inicial `INSUFFICIENT_DATA` |
-| Eliminación | 42 recursos creados y 42 eliminados |
-
-Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
-
-El plan posterior al despliegue indicó un cambio pendiente en el cifrado de S3. La corrección se validó con pruebas simuladas y queda pendiente de verificación en AWS.
-
-- [Red VPC](assets/aws-test/02-red-vpc.png)
-- [Seis subredes en dos zonas](assets/aws-test/03-subredes.png)
-- [Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png)
-- [Registros entregados](assets/aws-test/05-registros-entregados.png)
-- [Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png)
-- [Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png)
-- [Clave de cifrado](assets/aws-test/08-clave-cifrado.png)
-- [Alarma de CloudWatch](assets/aws-test/09-alarma.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/10-eliminado.png)
-- [Sin buckets](assets/aws-test/11-sin-buckets.png)
-
-</details>
 
 ## Pruébala
 

@@ -8,9 +8,58 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
-[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (11)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested in AWS
+
+**All four public access blocks were enabled on the audit bucket.** CloudShell also confirmed AWS KMS encryption and key rotation. The Professional profile ran without NAT. The alarm still showed `INSUFFICIENT_DATA`, so this check did not establish that it could trigger.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
+
+![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](assets/aws-test/01-despliegue-y-controles.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/05-registros-entregados.png"><img alt="Delivered log files" width="400" src="assets/aws-test/05-registros-entregados.png"></a><br><sub>Delivered log files</sub></td>
+<td valign="top"><a href="assets/aws-test/10-eliminado.png"><img alt="Resource cleanup and final checks" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Resource cleanup and final checks</sub></td>
+</tr>
+</table>
+
+[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Full-size screenshot](assets/aws-test/01-despliegue-y-controles.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Terraform validation and plan guard tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Network | A VPC with six subnets in two Availability Zones |
+| Audit | CloudTrail was active and delivered log files to the audit bucket |
+| Protection | Bucket encrypted with its own key, public access blocked and key rotation on |
+| Alarm | Configured for rejected traffic. Initial screenshot shows `INSUFFICIENT_DATA` |
+| Removal | 42 resources created and 42 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The post-deployment plan showed a pending S3 encryption change. The fix passed mock tests and still needs verification in AWS.
+
+**Additional screenshots**
+
+- [VPC](assets/aws-test/02-red-vpc.png)
+- [Six subnets in two zones](assets/aws-test/03-subredes.png)
+- [CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png)
+- [Audit bucket](assets/aws-test/06-bucket-auditoria.png)
+- [Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png)
+- [Encryption key](assets/aws-test/08-clave-cifrado.png)
+- [CloudWatch alarm](assets/aws-test/09-alarma.png)
+- [No buckets left](assets/aws-test/11-sin-buckets.png)
+
+</details>
 
 ## The problem
 
@@ -34,48 +83,6 @@ It is a network, permissions and logging foundation for one AWS account and one 
 | Can something be deleted by mistake? | A guard that rejects deletions and replacements in a normal deployment |
 | What will it cost? | A [monthly estimate](COST-ESTIMATION.md) per profile, with its assumptions |
 | What is still open? | [14 security findings](docs/SCAN-FINDINGS.md), explained one by one |
-
-## Tested in AWS
-
-**All four public access blocks were enabled on the audit bucket.** CloudShell also confirmed AWS KMS encryption and key rotation. The Professional profile ran without NAT. The alarm still showed `INSUFFICIENT_DATA`, so this check did not establish that it could trigger.
-
-26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
-
-![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](assets/aws-test/01-despliegue-y-controles.png)
-
-[Full-size screenshot](assets/aws-test/01-despliegue-y-controles.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Terraform validation and plan guard tests](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/51960453831) · [35b7171](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/35b71711e0166163e64e057175743d5c18b9a395)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>Results and supporting screenshots (10)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| Network | A VPC with six subnets in two Availability Zones |
-| Audit | CloudTrail was active and delivered log files to the audit bucket |
-| Protection | Bucket encrypted with its own key, public access blocked and key rotation on |
-| Alarm | Configured for rejected traffic. Initial screenshot shows `INSUFFICIENT_DATA` |
-| Removal | 42 resources created and 42 deleted |
-
-The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
-
-The post-deployment plan showed a pending S3 encryption change. The fix passed mock tests and still needs verification in AWS.
-
-- [VPC](assets/aws-test/02-red-vpc.png)
-- [Six subnets in two zones](assets/aws-test/03-subredes.png)
-- [CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png)
-- [Delivered log files](assets/aws-test/05-registros-entregados.png)
-- [Audit bucket](assets/aws-test/06-bucket-auditoria.png)
-- [Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png)
-- [Encryption key](assets/aws-test/08-clave-cifrado.png)
-- [CloudWatch alarm](assets/aws-test/09-alarma.png)
-- [Resource cleanup and final checks](assets/aws-test/10-eliminado.png)
-- [No buckets left](assets/aws-test/11-sin-buckets.png)
-
-</details>
 
 ## Try it
 
