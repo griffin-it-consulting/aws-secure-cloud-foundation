@@ -14,33 +14,63 @@
 
 ## Probada en AWS
 
-CloudTrail entregó los registros en S3. El bucket de auditoría tenía activos **los cuatro bloqueos de acceso público** y usaba cifrado KMS. [Captura](assets/aws-test/01-despliegue-y-controles.png)
+CloudTrail entregó los registros en S3. El bucket de auditoría tenía activos **los cuatro bloqueos de acceso público** y usaba cifrado KMS.
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
-| Control | Resultado y evidencia |
-| --- | --- |
-| **Red** | Seis subredes en dos zonas de disponibilidad. [Registro](VALIDATION.md#aws-test--2026-12-26) |
-| **Retiro** | 42 recursos creados y 42 eliminados con Terraform. [Captura](assets/aws-test/10-eliminado.png) |
-| **Seguridad** | Checkov, Trivy y Gitleaks. El informe de referencia documenta 14 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+<p><a href="assets/aws-test/01-despliegue-y-controles.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-es.svg">
+    <img src="assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · AMAZON S3 · 4 / 4 bloqueos activos. Cifrado del bucket AWS KMS. Rotación de clave Activa. Registros de flujo Activos.">
+  </picture>
+</a></p>
+
+[Captura original · 1280 × 511](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/01-despliegue-y-controles.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Ver las 11 capturas originales</b></summary>
+
+**01 · Controles del bucket de auditoría**
+
+[![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/01-despliegue-y-controles.png)
+
+[PNG · 1280 × 511](assets/aws-test/01-despliegue-y-controles.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation)
+
+**02 · Archivos de CloudTrail en S3**
+
+[![Archivos de CloudTrail en S3](assets/aws-test/05-registros-entregados.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/05-registros-entregados.png)
+
+[PNG · 1568 × 626](assets/aws-test/05-registros-entregados.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/2)
+
+**03 · Eliminación de recursos con Terraform**
+
+[![Eliminación de recursos con Terraform](assets/aws-test/10-eliminado.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/10-eliminado.png)
+
+[PNG · 1568 × 626](assets/aws-test/10-eliminado.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/3)
+
+**Otras capturas**
+
+- [Red VPC](assets/aws-test/02-red-vpc.png) · 1305 × 755
+- [Seis subredes en dos zonas](assets/aws-test/03-subredes.png) · 1568 × 626
+- [Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png) · 1305 × 755
+- [Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png) · 1305 × 755
+- [Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png) · 1305 × 755
+- [Clave de cifrado](assets/aws-test/08-clave-cifrado.png) · 1305 × 755
+- [Alarma de CloudWatch](assets/aws-test/09-alarma.png) · 1305 × 755
+- [Sin buckets](assets/aws-test/11-sin-buckets.png) · 1305 × 755
+
+</details>
+
+- **Red** · Seis subredes en dos zonas de disponibilidad. [Registro](VALIDATION.md#aws-test--2026-12-26)
+- **Limpieza** · 42 recursos creados y 42 eliminados con Terraform. [Captura](assets/aws-test/10-eliminado.png)
+- **Seguridad** · Checkov, Trivy y Gitleaks. El informe de referencia documenta 14 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Hallazgos](docs/SCAN-FINDINGS.md)
 
 > **Límite de la prueba.** La alarma seguía en `INSUFFICIENT_DATA`. Falta verificar su activación. [Alcance](#alcance)
 
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell registra cuatro valores True para el bloqueo público, rotación activa y cero pasarelas NAT.](assets/aws-test/01-despliegue-y-controles.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation)
-
 <details>
-<summary><b>Resultados completos y capturas originales</b></summary>
+<summary><b>Resultados y condiciones de la prueba</b></summary>
 
 **El bucket de auditoría tenía los cuatro bloqueos de acceso público activos.** CloudShell también confirmó el cifrado con AWS KMS y la rotación de la clave. El perfil Professional se probó sin NAT. La alarma aún indicaba `INSUFFICIENT_DATA`, por lo que esta captura no demuestra que se haya disparado.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/2"><img alt="Registros entregados" width="400" src="assets/aws-test/05-registros-entregados.png"></a><br><sub>Registros entregados · <a href="assets/aws-test/05-registros-entregados.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/3"><img alt="Retiro de recursos y comprobaciones finales" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Retiro de recursos y comprobaciones finales · <a href="assets/aws-test/10-eliminado.png">Original</a></sub></td>
-</tr>
-</table>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -53,17 +83,6 @@ CloudTrail entregó los registros en S3. El bucket de auditoría tenía activos 
 Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
 
 El plan posterior al despliegue indicó un cambio pendiente en el cifrado de S3. La corrección se validó con pruebas simuladas y queda pendiente de verificación en AWS.
-
-**Más capturas**
-
-- [Red VPC](assets/aws-test/02-red-vpc.png)
-- [Seis subredes en dos zonas](assets/aws-test/03-subredes.png)
-- [Auditoría de CloudTrail](assets/aws-test/04-auditoria-cloudtrail.png)
-- [Bucket de auditoría](assets/aws-test/06-bucket-auditoria.png)
-- [Acceso público bloqueado](assets/aws-test/07-acceso-publico-bloqueado.png)
-- [Clave de cifrado](assets/aws-test/08-clave-cifrado.png)
-- [Alarma de CloudWatch](assets/aws-test/09-alarma.png)
-- [Sin buckets](assets/aws-test/11-sin-buckets.png)
 
 </details>
 

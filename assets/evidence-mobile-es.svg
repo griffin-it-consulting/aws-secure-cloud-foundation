@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="412" viewBox="0 0 648 412" role="img" aria-labelledby="summary" lang="es">
+<title id="summary">Resumen de la prueba · AMAZON S3 · 4 / 4 bloqueos activos. Cifrado del bucket AWS KMS. Rotación de clave Activa. Registros de flujo Activos.</title>
+<rect width="648" height="412" rx="14" fill="#12182B"/>
+<path d="M32 44H58" stroke="#F6C669" stroke-width="5" stroke-linecap="round"/>
+<text x="76" y="52" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="1.4" text-anchor="start" fill="#F6C669">AMAZON S3</text>
+<text x="31" y="135" font-family="Arial, Helvetica, sans-serif" font-size="73" font-weight="700" letter-spacing="-1.2" text-anchor="start" fill="#F8F8F5">4 / 4</text>
+<text x="616" y="130" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" letter-spacing="0" text-anchor="end" fill="#D4DCEB">bloqueos activos</text>
+<path d="M32 166H616" stroke="#42485B" stroke-width="1.6"/>
+<text x="32" y="215" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start" fill="#D4DCEB">Cifrado del bucket</text>
+<text x="616" y="215" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="end" fill="#F8F8F5">AWS KMS</text>
+<path d="M32 242H616" stroke="#42485B" stroke-width="1.6"/>
+<text x="32" y="291" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start" fill="#D4DCEB">Rotación de clave</text>
+<text x="616" y="291" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="end" fill="#F8F8F5">Activa</text>
+<path d="M32 318H616" stroke="#42485B" stroke-width="1.6"/>
+<text x="32" y="367" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start" fill="#D4DCEB">Registros de flujo</text>
+<text x="616" y="367" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="end" fill="#F8F8F5">Activos</text>
+</svg>

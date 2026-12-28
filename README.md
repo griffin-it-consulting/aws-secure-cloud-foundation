@@ -14,33 +14,63 @@
 
 ## Tested in AWS
 
-CloudTrail delivered logs to S3. The audit bucket had **all four public access blocks** enabled and used KMS encryption. [Screenshot](assets/aws-test/01-despliegue-y-controles.png)
+CloudTrail delivered logs to S3. The audit bucket had **all four public access blocks** enabled and used KMS encryption.
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **Network** | Six subnets across two Availability Zones. [Record](VALIDATION.md#aws-test--2026-12-26) |
-| **Cleanup** | 42 resources created and 42 removed with Terraform. [Screenshot](assets/aws-test/10-eliminado.png) |
-| **Security** | Checkov, Trivy and Gitleaks. The reference report documents 14 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Findings](docs/SCAN-FINDINGS.md) |
+<p><a href="assets/aws-test/01-despliegue-y-controles.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · AMAZON S3 · 4 / 4 blocks enabled. Bucket encryption AWS KMS. Key rotation Enabled. Flow logs Active.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1280 × 511](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/01-despliegue-y-controles.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>View all 11 original screenshots</b></summary>
+
+**01 · Audit bucket controls**
+
+[![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](assets/aws-test/01-despliegue-y-controles.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/01-despliegue-y-controles.png)
+
+[PNG · 1280 × 511](assets/aws-test/01-despliegue-y-controles.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation)
+
+**02 · CloudTrail log files in S3**
+
+[![CloudTrail log files in S3](assets/aws-test/05-registros-entregados.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/05-registros-entregados.png)
+
+[PNG · 1568 × 626](assets/aws-test/05-registros-entregados.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/2)
+
+**03 · Terraform resource cleanup**
+
+[![Terraform resource cleanup](assets/aws-test/10-eliminado.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/10-eliminado.png)
+
+[PNG · 1568 × 626](assets/aws-test/10-eliminado.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/3)
+
+**More screenshots**
+
+- [VPC](assets/aws-test/02-red-vpc.png) · 1305 × 755
+- [Six subnets in two zones](assets/aws-test/03-subredes.png) · 1568 × 626
+- [CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png) · 1305 × 755
+- [Audit bucket](assets/aws-test/06-bucket-auditoria.png) · 1305 × 755
+- [Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png) · 1305 × 755
+- [Encryption key](assets/aws-test/08-clave-cifrado.png) · 1305 × 755
+- [CloudWatch alarm](assets/aws-test/09-alarma.png) · 1305 × 755
+- [No buckets left](assets/aws-test/11-sin-buckets.png) · 1305 × 755
+
+</details>
+
+- **Network** · Six subnets across two Availability Zones. [Record](VALIDATION.md#aws-test--2026-12-26)
+- **Cleanup** · 42 resources created and 42 removed with Terraform. [Screenshot](assets/aws-test/10-eliminado.png)
+- **Security** · Checkov, Trivy and Gitleaks. The reference report documents 14 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180464) · [Findings](docs/SCAN-FINDINGS.md)
 
 > **Test boundary.** The alarm remained in `INSUFFICIENT_DATA`. Its trigger is unverified. [Scope](#scope)
 
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](assets/aws-test/01-despliegue-y-controles.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **All four public access blocks were enabled on the audit bucket.** CloudShell also confirmed AWS KMS encryption and key rotation. The Professional profile ran without NAT. The alarm still showed `INSUFFICIENT_DATA`, so this check did not establish that it could trigger.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/2"><img alt="Delivered log files" width="400" src="assets/aws-test/05-registros-entregados.png"></a><br><sub>Delivered log files · <a href="assets/aws-test/05-registros-entregados.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/3"><img alt="Resource cleanup and final checks" width="400" src="assets/aws-test/10-eliminado.png"></a><br><sub>Resource cleanup and final checks · <a href="assets/aws-test/10-eliminado.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -53,17 +83,6 @@ CloudTrail delivered logs to S3. The audit bucket had **all four public access b
 The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
 
 The post-deployment plan showed a pending S3 encryption change. The fix passed mock tests and still needs verification in AWS.
-
-**Additional screenshots**
-
-- [VPC](assets/aws-test/02-red-vpc.png)
-- [Six subnets in two zones](assets/aws-test/03-subredes.png)
-- [CloudTrail trail](assets/aws-test/04-auditoria-cloudtrail.png)
-- [Audit bucket](assets/aws-test/06-bucket-auditoria.png)
-- [Public access blocked](assets/aws-test/07-acceso-publico-bloqueado.png)
-- [Encryption key](assets/aws-test/08-clave-cifrado.png)
-- [CloudWatch alarm](assets/aws-test/09-alarma.png)
-- [No buckets left](assets/aws-test/11-sin-buckets.png)
 
 </details>
 
