@@ -22,24 +22,11 @@ Tested on December 26, 2026 and deleted the same day. The alarm shows `INSUFFICI
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph VPC[VPC in two zones]
-        direction LR
-        A["2 public<br/>subnets"] ~~~ B["2 private<br/>subnets"] ~~~ C["2 data subnets"]
-    end
-    CT["CloudTrail"] --> S3[("Audit bucket")]
-    K["KMS key with<br/>rotation"] --> S3
-    VPC --> F["Traffic log"]
-    F -.-> AL["Rejected-<br/>traffic alarm"]
-    T["Temporary test<br/>that causes<br/>rejections"] -.-> VPC
-    N["NAT"] -.-> VPC
-    G["GitHub Actions<br/>with OIDC"] -.-> P["Reviewed plan"]
-    classDef proposed stroke-dasharray: 5 5
-    class T,N,G,P proposed
-```
+![Two Availability Zones contain public, application and isolated data subnets. CloudTrail archives events in S3. Flow Logs feed a separate CloudWatch alarm.](assets/architecture-en.svg)
 
-Solid: checked in AWS. Dashed: ready in the code, not checked in AWS. The alarm was created, but has not yet been seen changing state.
+Each public subnet routes to the same internet gateway. The audit bucket received events, but the traffic alarm had no data to evaluate.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/ARCHITECTURE.md) · [Implementation](terraform/modules/networking/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 ## Try the plan check
 

@@ -93,7 +93,7 @@ These checks deploy no resources. The CloudShell screenshot records a separate t
 
 ## Architecture
 
-![Audit trail. AWS account → CloudTrail → Amazon S3. Telemetry configured · no test traffic. VPC Flow Logs → CloudWatch Logs → CloudWatch.](../assets/architecture-en.svg)
+![Two Availability Zones contain public, application and isolated data subnets. CloudTrail archives events in S3. Flow Logs feed a separate CloudWatch alarm.](../assets/architecture-en.svg)
 
 **Were the logs delivered?** CloudTrail delivered log objects to S3. The traffic alarm uses a separate path and initially reported `INSUFFICIENT_DATA`.
 
