@@ -68,6 +68,11 @@ resource "aws_s3_bucket_lifecycle_configuration" "audit" {
     abort_incomplete_multipart_upload { days_after_initiation = 7 }
   }
 }
+resource "aws_s3_bucket_notification" "audit" {
+  count       = local.archive ? 1 : 0
+  bucket      = aws_s3_bucket.audit[0].id
+  eventbridge = true
+}
 resource "aws_s3_bucket_policy" "audit" {
   count      = local.archive ? 1 : 0
   bucket     = aws_s3_bucket.audit[0].id

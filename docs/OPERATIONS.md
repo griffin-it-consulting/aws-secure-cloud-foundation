@@ -6,7 +6,7 @@ Assign a platform owner for change and state, an audit owner for logs and findin
 
 ## Audit and monitoring
 
-After a future authorized deployment, verify CloudTrail delivery and digest files, Config recorder and delivery status, sampled VPC Flow Logs, CloudWatch alarm routing, and Security Hub CSPM standards status. Configure incident routing to approved team systems. Test budget delivery and agree ownership of alerts. Budgets notify and do not cap spend.
+After a future authorized deployment, verify CloudTrail delivery and digest files, Config recorder and delivery status, sampled VPC Flow Logs, CloudWatch alarm routing, and Security Hub CSPM standards status. Prove that the alarm fires with the [alarm test](ALARM-TEST.md). Configure incident routing to approved team systems. Test budget delivery and agree ownership of alerts. Budgets notify and do not cap spend.
 
 Review drift with the authorized plan role. Use a regular review cadence for route changes, log retention, findings triage and budget variance. Check AWS Config coverage for the actual Security Hub standards and resource types. Review the [threat model](THREAT-MODEL.md).
 

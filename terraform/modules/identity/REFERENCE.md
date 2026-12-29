@@ -39,6 +39,7 @@ No modules.
 | <a name="input_state_key"></a> [state\_key](#input\_state\_key) | n/a | `string` | n/a | yes |
 | <a name="input_state_kms_key_arn"></a> [state\_kms\_key\_arn](#input\_state\_kms\_key\_arn) | n/a | `string` | n/a | yes |
 | <a name="input_state_region"></a> [state\_region](#input\_state\_region) | n/a | `string` | n/a | yes |
+| <a name="input_subject_prefix"></a> [subject\_prefix](#input\_subject\_prefix) | OIDC subject prefix reported by GitHub. Empty uses repo:owner/name. | `string` | `""` | no |
 
 ## Outputs
 
