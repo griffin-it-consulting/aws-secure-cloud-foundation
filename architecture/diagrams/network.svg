@@ -40,29 +40,29 @@
 <text x="110" y="256" font-size="19" font-weight="700" text-anchor="start" fill="#116B9E">Availability Zone A</text>
 <rect x="115" y="273" width="318" height="116" fill="#EAF6E9" stroke="#297440" stroke-width="1.7"/>
 <use xlink:href="#icon-pub" x="115.0" y="273.0" width="34" height="34"/>
-<text x="159" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#297440">Public subnet</text>
+<text x="159" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#297440">Public subnet · AZ 1</text>
 <text x="274" y="350" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">0.0.0.0/0 → IGW</text>
 <rect x="480" y="273" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="480.0" y="273.0" width="34" height="34"/>
-<text x="524" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Application subnet</text>
-<text x="639" y="350" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 endpoint · NAT¹</text>
+<text x="524" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Application · AZ 1</text>
+<text x="639" y="350" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 gateway endpoint · NAT¹</text>
 <rect x="845" y="273" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="845.0" y="273.0" width="34" height="34"/>
-<text x="889" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Data subnet</text>
+<text x="889" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Data · AZ 1</text>
 <text x="1004" y="350" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">Local only</text>
 <rect x="95" y="425" width="1090" height="179" fill="white" stroke="#116B9E" stroke-width="1.7" stroke-dasharray="5 5"/>
 <text x="110" y="450" font-size="19" font-weight="700" text-anchor="start" fill="#116B9E">Availability Zone B</text>
 <rect x="115" y="467" width="318" height="116" fill="#EAF6E9" stroke="#297440" stroke-width="1.7"/>
 <use xlink:href="#icon-pub" x="115.0" y="467.0" width="34" height="34"/>
-<text x="159" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#297440">Public subnet</text>
+<text x="159" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#297440">Public subnet · AZ 2</text>
 <text x="274" y="544" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">0.0.0.0/0 → IGW</text>
 <rect x="480" y="467" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="480.0" y="467.0" width="34" height="34"/>
-<text x="524" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Application subnet</text>
-<text x="639" y="544" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 endpoint · NAT¹</text>
+<text x="524" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Application · AZ 2</text>
+<text x="639" y="544" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 gateway endpoint · NAT¹</text>
 <rect x="845" y="467" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="845.0" y="467.0" width="34" height="34"/>
-<text x="889" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Data subnet</text>
+<text x="889" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Data · AZ 2</text>
 <text x="1004" y="544" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">Local only</text>
 <text x="34" y="715" font-size="19" font-weight="400" text-anchor="start" fill="#42596A">¹ Optional NAT can be shared or zonal. Each subnet has its own route table.</text>
 </svg>

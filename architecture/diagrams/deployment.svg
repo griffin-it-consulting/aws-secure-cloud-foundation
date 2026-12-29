@@ -63,12 +63,12 @@
 <text x="950.0" y="409" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Apply</text>
 <g data-service="auth">
 <use xlink:href="#icon-auth" x="144.0" y="391.0" width="62" height="62"/>
-<text x="175" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Approval</text>
+<text x="175" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Protected approval</text>
 <text x="175" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Environment</text>
 </g>
 <g data-service="role">
 <use xlink:href="#icon-role" x="454.0" y="391.0" width="62" height="62"/>
-<text x="485" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Deploy role</text>
+<text x="485" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Deployment role</text>
 <text x="485" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">OIDC</text>
 </g>
 <g data-service="check">
@@ -79,7 +79,7 @@
 <g data-service="job">
 <use xlink:href="#icon-job" x="1074.0" y="391.0" width="62" height="62"/>
 <text x="1105" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Terraform</text>
-<text x="1105" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Exact saved plan</text>
+<text x="1105" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Apply saved plan</text>
 </g>
 <text x="32" y="595" font-size="19" font-weight="400" text-anchor="start" fill="#42596A">The plan and deploy jobs use separate sessions. Configure reviewers before enabling access.</text>
 </svg>

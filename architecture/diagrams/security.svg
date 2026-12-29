@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="630" viewBox="0 0 1280 630" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
 <title id="title">Audit, detection and alerting</title>
-<desc id="desc">GuardDuty and Security Hub are optional. Confirm who manages each service before enabling it.</desc>
+<desc id="desc">Optional controls include GuardDuty, Security Hub CSPM and AWS Budgets. Verify account ownership first.</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 L2.5 5Z" fill="#364A5B"/></marker>
 <symbol id="icon-trail" viewBox="0 0 80 80"><g id="trail-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -110,5 +110,5 @@
 <text x="1122" y="479.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Amazon SNS</text>
 <text x="1122" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#42596A">Optional</text>
 </g>
-<text x="32" y="595" font-size="19" font-weight="400" text-anchor="start" fill="#42596A">GuardDuty and Security Hub are optional. Confirm who manages each service before enabling it.</text>
+<text x="32" y="595" font-size="19" font-weight="400" text-anchor="start" fill="#42596A">Optional controls include GuardDuty, Security Hub CSPM and AWS Budgets. Verify account ownership first.</text>
 </svg>

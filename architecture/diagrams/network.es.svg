@@ -45,7 +45,7 @@
 <rect x="480" y="273" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="480.0" y="273.0" width="34" height="34"/>
 <text x="524" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Subred de aplicación</text>
-<text x="639" y="350" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 endpoint · NAT¹</text>
+<text x="639" y="350" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 gateway endpoint · NAT¹</text>
 <rect x="845" y="273" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="845.0" y="273.0" width="34" height="34"/>
 <text x="889" y="297" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Subred de datos</text>
@@ -59,7 +59,7 @@
 <rect x="480" y="467" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="480.0" y="467.0" width="34" height="34"/>
 <text x="524" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Subred de aplicación</text>
-<text x="639" y="544" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 endpoint · NAT¹</text>
+<text x="639" y="544" font-size="19" font-weight="400" text-anchor="middle" fill="#232F3E">S3 gateway endpoint · NAT¹</text>
 <rect x="845" y="467" width="318" height="116" fill="#E8F4FA" stroke="#116B9E" stroke-width="1.7"/>
 <use xlink:href="#icon-priv" x="845.0" y="467.0" width="34" height="34"/>
 <text x="889" y="491" font-size="20" font-weight="700" text-anchor="start" fill="#116B9E">Subred de datos</text>
