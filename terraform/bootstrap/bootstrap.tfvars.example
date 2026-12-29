@@ -5,6 +5,8 @@ bucket_name = "replace-with-unique-state-bucket"
 # github = {
 #   starter = {
 #     repository = "OWNER/REPOSITORY"
+#     # gh api repos/OWNER/REPOSITORY/actions/oidc/customization/sub --jq .sub_claim_prefix
+#     subject_prefix = "repo:OWNER@ID/REPOSITORY@ID"
 #     plan_policy_arn = "arn:aws:iam::000000000000:policy/FoundationPlan"
 #     deploy_policy_arn = "arn:aws:iam::000000000000:policy/FoundationDeploy"
 #   }

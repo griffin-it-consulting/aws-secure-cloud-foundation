@@ -1,5 +1,10 @@
 variable "name" { type = string }
 variable "repository" { type = string }
+variable "subject_prefix" {
+  description = "OIDC subject prefix reported by GitHub. Empty uses repo:owner/name."
+  type        = string
+  default     = ""
+}
 variable "oidc_provider_arn" { type = string }
 variable "state_bucket_arn" { type = string }
 variable "state_key" { type = string }
@@ -10,7 +15,9 @@ variable "deploy_environment" { type = string }
 variable "plan_policy_arn" { type = string }
 variable "deploy_policy_arn" { type = string }
 locals {
-  roles = { plan = var.plan_environment, deploy = var.deploy_environment }
+  # Newer repositories get immutable owner and repository IDs in the OIDC subject.
+  subject_prefix = var.subject_prefix == "" ? "repo:${var.repository}" : var.subject_prefix
+  roles          = { plan = var.plan_environment, deploy = var.deploy_environment }
 }
 resource "aws_iam_role" "ci" {
   for_each             = local.roles
@@ -24,10 +31,16 @@ resource "aws_iam_role" "ci" {
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = { StringEquals = {
         "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-        "token.actions.githubusercontent.com:sub" = "repo:${var.repository}:environment:${each.value}"
+        "token.actions.githubusercontent.com:sub" = "${local.subject_prefix}:environment:${each.value}"
       } }
     }]
   })
+  lifecycle {
+    precondition {
+      condition     = replace(local.subject_prefix, "/@[0-9]+/", "") == "repo:${var.repository}"
+      error_message = "The subject prefix must belong to the repository."
+    }
+  }
 }
 resource "aws_iam_role_policy" "state" {
   for_each = local.roles

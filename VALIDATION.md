@@ -1,6 +1,18 @@
 # Engineering validation
 
-**Checkov reports 14 open findings. The Professional profile was deployed once in AWS, for a short test.** The release remains conditional on security acceptance and the customer IAM and GitHub setup.
+**Checkov reports 11 open findings. The Professional profile was deployed once in AWS, for a short test.** The release remains conditional on security acceptance and the customer IAM and GitHub setup.
+
+## Local checks — 2026-12-29
+
+Windows, Terraform 1.17.1, Python 3.10. No AWS session was used.
+
+| Check | Result |
+| --- | --- |
+| Python tests | 12 passed: 8 for the plan guard and 4 for the alarm filter and watcher |
+| Terraform with a simulated provider | 10 passed in three roots, including the alarm generator and the OIDC subject |
+| Checkov 3.2.495 | 102 passed and 11 failed. Three findings corrected. [Reasons for the rest](docs/SCAN-FINDINGS.md) |
+
+The [alarm test](docs/ALARM-TEST.md), the new bucket settings and the OIDC change have not run in AWS.
 
 ## AWS test — 2026-12-26
 
@@ -56,7 +68,7 @@ The [validation transcript](evidence/validation.txt) contains exact commands, in
 
 ## Failed
 
-Checkov exited 1 with 103 passed, 14 failed and zero skipped. The remaining rules cover audit completeness, same-Region retention, optional CloudWatch/notification paths and workload-owned group attachments. GitHub Actions publishes this result but does not block on it: `scripts/security-tools.sh` runs Checkov with `--soft-fail`. [Rule-by-rule dispositions](docs/SCAN-FINDINGS.md)
+Checkov exited 1 with 103 passed, 14 failed and zero skipped. The remaining rules cover audit completeness, same-Region retention, optional CloudWatch/notification paths and workload-owned group attachments. At that time CI published this result without blocking. Since December 29 it blocks on any finding outside the baseline. [Rule-by-rule dispositions](docs/SCAN-FINDINGS.md)
 
 ## Not executed
 

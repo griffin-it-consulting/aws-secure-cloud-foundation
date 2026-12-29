@@ -6,11 +6,11 @@ function Invoke-Check([string[]] $Arguments) {
     & terraform @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Terraform failed ($LASTEXITCODE): $($Arguments -join ' ')" }
 }
-Invoke-Check @('fmt','-check','-recursive','terraform')
-foreach ($root in @('bootstrap','environments')) {
-    Invoke-Check @("-chdir=terraform/$root",'init','-backend=false','-input=false','-lockfile=readonly')
-    Invoke-Check @("-chdir=terraform/$root",'validate','-no-color')
-    Invoke-Check @("-chdir=terraform/$root",'test','-no-color')
+Invoke-Check @('fmt','-check','-recursive','.')
+foreach ($root in @('terraform/bootstrap','terraform/environments','tests/alarm')) {
+    Invoke-Check @("-chdir=$root",'init','-backend=false','-input=false','-lockfile=readonly')
+    Invoke-Check @("-chdir=$root",'validate','-no-color')
+    Invoke-Check @("-chdir=$root",'test','-no-color')
 }
 python scripts/check_repo.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

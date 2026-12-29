@@ -27,3 +27,53 @@ run "state_baseline" {
     error_message = "Bootstrap must support an explicit state KMS key and scoped role pair."
   }
 }
+run "state_history_and_events" {
+  command = plan
+  assert {
+    condition     = length(one(aws_s3_bucket_lifecycle_configuration.state.rule).expiration) == 0 && one(one(aws_s3_bucket_lifecycle_configuration.state.rule).noncurrent_version_expiration).newer_noncurrent_versions == 20
+    error_message = "The current state must never expire and recent versions must remain."
+  }
+  assert {
+    condition     = aws_s3_bucket_notification.state.eventbridge
+    error_message = "State changes must reach EventBridge."
+  }
+}
+run "github_subject" {
+  command = plan
+  module { source = "../modules/identity" }
+  variables {
+    name               = "foundation-starter"
+    repository         = "example/foundation"
+    subject_prefix     = "repo:example@1234/foundation@5678"
+    oidc_provider_arn  = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+    state_bucket_arn   = "arn:aws:s3:::mock-foundation-state"
+    state_key          = "foundation/starter/terraform.tfstate"
+    state_region       = "us-east-1"
+    plan_environment   = "plan-starter"
+    deploy_environment = "deploy-starter"
+    plan_policy_arn    = "arn:aws:iam::000000000000:policy/Plan"
+    deploy_policy_arn  = "arn:aws:iam::000000000000:policy/Deploy"
+  }
+  assert {
+    condition     = strcontains(aws_iam_role.ci["deploy"].assume_role_policy, "\"repo:example@1234/foundation@5678:environment:deploy-starter\"")
+    error_message = "Roles must trust the immutable subject that GitHub issues."
+  }
+}
+run "subject_from_another_repository_is_rejected" {
+  command = plan
+  module { source = "../modules/identity" }
+  variables {
+    name               = "foundation-starter"
+    repository         = "example/foundation"
+    subject_prefix     = "repo:intruder@1234/foundation@5678"
+    oidc_provider_arn  = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+    state_bucket_arn   = "arn:aws:s3:::mock-foundation-state"
+    state_key          = "foundation/starter/terraform.tfstate"
+    state_region       = "us-east-1"
+    plan_environment   = "plan-starter"
+    deploy_environment = "deploy-starter"
+    plan_policy_arn    = "arn:aws:iam::000000000000:policy/Plan"
+    deploy_policy_arn  = "arn:aws:iam::000000000000:policy/Deploy"
+  }
+  expect_failures = [aws_iam_role.ci]
+}

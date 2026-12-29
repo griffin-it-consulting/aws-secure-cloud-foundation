@@ -33,6 +33,7 @@ variable "github" {
     repository        = string
     plan_policy_arn   = string
     deploy_policy_arn = string
+    subject_prefix    = optional(string, "")
   }))
   default = {}
   validation {
@@ -82,6 +83,25 @@ resource "aws_s3_bucket_versioning" "state" {
   bucket = aws_s3_bucket.state.id
   versioning_configuration { status = "Enabled" }
 }
+resource "aws_s3_bucket_lifecycle_configuration" "state" {
+  bucket     = aws_s3_bucket.state.id
+  depends_on = [aws_s3_bucket_versioning.state]
+  # The current state never expires. Only versions beyond the newest 20 are removed, after a year.
+  rule {
+    id     = "old-state-versions"
+    status = "Enabled"
+    filter {}
+    noncurrent_version_expiration {
+      noncurrent_days           = 365
+      newer_noncurrent_versions = 20
+    }
+    abort_incomplete_multipart_upload { days_after_initiation = 7 }
+  }
+}
+resource "aws_s3_bucket_notification" "state" {
+  bucket      = aws_s3_bucket.state.id
+  eventbridge = true
+}
 resource "aws_s3_bucket_policy" "state" {
   bucket = aws_s3_bucket.state.id
   policy = jsonencode({
@@ -112,6 +132,7 @@ module "identity" {
   source             = "../modules/identity"
   name               = "foundation-${each.key}"
   repository         = each.value.repository
+  subject_prefix     = each.value.subject_prefix
   state_bucket_arn   = aws_s3_bucket.state.arn
   state_key          = "foundation/${each.key}/terraform.tfstate"
   state_kms_key_arn  = var.state_kms_key_arn

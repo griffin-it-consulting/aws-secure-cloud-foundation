@@ -1,6 +1,6 @@
 # Static scan findings
 
-Reviewed December 3, 2026. Paths are relative to the repository. The scan [evidence](../evidence/validation.txt) records commands, exit codes and tool output. No Checkov or Trivy findings are suppressed.
+Reviewed December 29, 2026: **102 checks pass and 11 stay open** with Checkov 3.2.495. The previous count was 103 and 14. CI accepts only these 11, listed in [a baseline](../tests/security/checkov-baseline.json). Any new finding fails. Paths are relative to the repository. The December 3 scan [evidence](../evidence/validation.txt) records commands, exit codes and tool output. No Checkov or Trivy findings are suppressed.
 
 | Tool | Rule | File | Classification | Residual risk or disposition |
 | --- | --- | --- | --- | --- |
@@ -18,9 +18,9 @@ Reviewed December 3, 2026. Paths are relative to the repository. The scan [evide
 | Checkov | CKV2_AWS_3 | terraform/modules/security/main.tf | Justified design decision | The standalone regional detector is enabled in the Enterprise sample. AWS Organizations enrollment, delegated administration and wider Region coverage are out of scope. |
 | Checkov | CKV2_AWS_48 | terraform/modules/security/main.tf | Justified design decision | Enterprise records supported regional resources by default. A customer can narrow resource types, and global IAM resource coverage requires a designated recorder. Audit impact must be reviewed. |
 | Checkov | CKV2_AWS_5 | terraform/modules/networking/main.tf | Justified design decision | The flagged application and data security groups are intentional default-deny integration points. No workloads are created by the foundation. Owners attach groups or define scoped workload groups separately. |
-| Checkov | CKV2_AWS_61 | terraform/bootstrap/main.tf | Justified design decision | State history is retained for recovery without an automatic expiration policy. Review storage growth and add an approved noncurrent retention policy where required. |
-| Checkov | CKV2_AWS_62 | terraform/bootstrap/main.tf | Justified design decision | The state bucket has no notification destination. Configure centrally managed S3 state-change alerts where required. |
-| Checkov | CKV2_AWS_62 | terraform/modules/logging/main.tf | Justified design decision | Archive event notifications are optional integration work. Monitor delivery via service status until an approved event pipeline is configured. |
+| Checkov | CKV2_AWS_61 | terraform/bootstrap/main.tf | Corrected | Old state versions beyond the newest 20 are removed after 365 days. The current state never expires. |
+| Checkov | CKV2_AWS_62 | terraform/bootstrap/main.tf | Corrected | The bucket sends object events to EventBridge. No rule consumes them yet: the owner decides which changes need an alert. |
+| Checkov | CKV2_AWS_62 | terraform/modules/logging/main.tf | Corrected | The archive sends object events to EventBridge, which can be used to detect missing deliveries. No rule consumes them yet. |
 | PSScriptAnalyzer | PSAvoidAssignmentToAutomaticVariable | scripts/change.ps1, scripts/deploy.ps1, scripts/destroy.ps1 | Corrected defect | The underlying parameter is `DeploymentProfile`. The public wrappers accept `Profile` as a parameter alias. |
 | PSScriptAnalyzer | PSAvoidUsingWriteHost | scripts/change.ps1 | Corrected defect | Operator activity now uses the information stream and can be captured by the invoking host. |
 | TFLint | terraform_required_version, terraform_required_providers | terraform/modules/*/versions.tf | Corrected defect | All seven modules declare Terraform and AWS provider requirements. The two roots use exact provider locking. |
