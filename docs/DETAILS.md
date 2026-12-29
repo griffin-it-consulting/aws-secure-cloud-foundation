@@ -10,7 +10,7 @@ CloudTrail delivered logs to S3. The audit bucket had **all four public access b
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`956248a`](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/commit/956248aadd006e6f8d151929c8a79a0f6517d538)
 
-<p><a href="../assets/aws-test/01-despliegue-y-controles.png">
+<p><a href="../assets/aws-test-4k/01-despliegue-y-controles.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-en.svg">
     <img src="../assets/evidence-en.svg" width="100%" alt="Test summary · AMAZON S3 · 4 / 4 blocks enabled. Bucket encryption AWS KMS. Key rotation Enabled. Flow logs Active.">
@@ -19,24 +19,44 @@ CloudTrail delivered logs to S3. The audit bucket had **all four public access b
 
 [Original screenshot · 1280 × 511](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/01-despliegue-y-controles.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation) · [Validation record](../VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### AWS screenshots in 4K
+
+Enlarged to 3840 pixels wide using Lanczos interpolation. The original proportions and full frame are preserved. No generative AI was used. For source verification, use the original PNG.
+
+| Screenshot | Original PNG | 4K enlargement |
+| --- | --- | --- |
+| Audit bucket controls | [1280 × 511](../assets/aws-test/01-despliegue-y-controles.png) | [3840 × 1533](../assets/aws-test-4k/01-despliegue-y-controles.png) |
+| VPC | [1305 × 755](../assets/aws-test/02-red-vpc.png) | [3840 × 2222](../assets/aws-test-4k/02-red-vpc.png) |
+| Six subnets in two zones | [1568 × 626](../assets/aws-test/03-subredes.png) | [3840 × 1533](../assets/aws-test-4k/03-subredes.png) |
+| CloudTrail trail | [1305 × 755](../assets/aws-test/04-auditoria-cloudtrail.png) | [3840 × 2222](../assets/aws-test-4k/04-auditoria-cloudtrail.png) |
+| CloudTrail log files in S3 | [1568 × 626](../assets/aws-test/05-registros-entregados.png) | [3840 × 1533](../assets/aws-test-4k/05-registros-entregados.png) |
+| Audit bucket | [1305 × 755](../assets/aws-test/06-bucket-auditoria.png) | [3840 × 2222](../assets/aws-test-4k/06-bucket-auditoria.png) |
+| Public access blocked | [1305 × 755](../assets/aws-test/07-acceso-publico-bloqueado.png) | [3840 × 2222](../assets/aws-test-4k/07-acceso-publico-bloqueado.png) |
+| Encryption key | [1305 × 755](../assets/aws-test/08-clave-cifrado.png) | [3840 × 2222](../assets/aws-test-4k/08-clave-cifrado.png) |
+| CloudWatch alarm | [1305 × 755](../assets/aws-test/09-alarma.png) | [3840 × 2222](../assets/aws-test-4k/09-alarma.png) |
+| Terraform resource cleanup | [1568 × 626](../assets/aws-test/10-eliminado.png) | [3840 × 1533](../assets/aws-test-4k/10-eliminado.png) |
+| No buckets left | [1305 × 755](../assets/aws-test/11-sin-buckets.png) | [3840 × 2222](../assets/aws-test-4k/11-sin-buckets.png) |
+
 <details>
 <summary><b>View all 11 original screenshots</b></summary>
 
 **01 · Audit bucket controls**
 
-[![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](../assets/aws-test/01-despliegue-y-controles.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/01-despliegue-y-controles.png)
+[![CloudShell lists four true public access block settings, key rotation enabled and zero NAT gateways.](../assets/aws-test/01-despliegue-y-controles.png)](../assets/aws-test-4k/01-despliegue-y-controles.png)
 
 [PNG · 1280 × 511](../assets/aws-test/01-despliegue-y-controles.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation)
 
 **02 · CloudTrail log files in S3**
 
-[![CloudTrail log files in S3](../assets/aws-test/05-registros-entregados.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/05-registros-entregados.png)
+[![CloudTrail log files in S3](../assets/aws-test/05-registros-entregados.png)](../assets/aws-test-4k/05-registros-entregados.png)
 
 [PNG · 1568 × 626](../assets/aws-test/05-registros-entregados.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/2)
 
 **03 · Terraform resource cleanup**
 
-[![Terraform resource cleanup](../assets/aws-test/10-eliminado.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-secure-cloud-foundation/main/assets/aws-test/10-eliminado.png)
+[![Terraform resource cleanup](../assets/aws-test/10-eliminado.png)](../assets/aws-test-4k/10-eliminado.png)
 
 [PNG · 1568 × 626](../assets/aws-test/10-eliminado.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/3)
 
