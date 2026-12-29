@@ -14,7 +14,9 @@
 
 ## Deployment evidence
 
-[![CloudShell shows 42 resources created, auditing active and public access blocked](assets/aws-test/01-despliegue-y-controles.png)](assets/aws-test/01-despliegue-y-controles.png)
+[![CloudShell shows 42 resources created, auditing active and public access blocked](assets/aws-test/01-despliegue-y-controles.png)](assets/aws-test-4k/01-despliegue-y-controles.png)
+
+[4K enlargement](assets/aws-test-4k/01-despliegue-y-controles.png) · [All screenshots (11)](docs/DETAILS.md#aws-4k)
 
 Tested on December 26, 2026 and deleted the same day. The alarm shows `INSUFFICIENT_DATA`: it existed, but received no data. You can also see a pending change in the bucket encryption. It is now fixed in the code and has not been deployed again. [Record](VALIDATION.md#aws-test--2026-12-26)
 

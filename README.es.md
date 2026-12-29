@@ -14,7 +14,9 @@
 
 ## Evidencia del despliegue
 
-[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/aws-test/01-despliegue-y-controles.png)](assets/aws-test/01-despliegue-y-controles.png)
+[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/aws-test/01-despliegue-y-controles.png)](assets/aws-test-4k/01-despliegue-y-controles.png)
+
+[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-controles.png) · [Todas las capturas (11)](docs/DETALLES.es.md#aws-4k)
 
 Prueba del 26 de diciembre de 2026, borrada el mismo día. La alarma aparece como `INSUFFICIENT_DATA`: existía, pero no recibió datos. También se ve un cambio pendiente en el cifrado del bucket. Ya está corregido en el código, sin volver a desplegar. [Registro](VALIDATION.md#aws-test--2026-12-26)
 
