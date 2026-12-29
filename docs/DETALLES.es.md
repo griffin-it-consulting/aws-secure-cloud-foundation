@@ -93,7 +93,7 @@ Estas comprobaciones no despliegan recursos. La captura de CloudShell correspond
 
 ## Arquitectura
 
-![Registro de auditoría. Cuenta AWS → CloudTrail → Amazon S3. Telemetría configurada · sin tráfico de prueba. VPC Flow Logs → CloudWatch Logs → CloudWatch.](../assets/architecture-es.svg)
+![Dos zonas de disponibilidad con subredes públicas, de aplicación y de datos. CloudTrail archiva eventos en S3. Flow Logs alimenta una alarma independiente en CloudWatch.](../assets/architecture-es.svg)
 
 **¿Se entregaron los registros?** Los objetos de CloudTrail llegaron a S3. La alarma de tráfico opera por separado y su estado inicial fue `INSUFFICIENT_DATA`.
 

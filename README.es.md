@@ -22,24 +22,11 @@ Prueba del 26 de diciembre de 2026, borrada el mismo día. La alarma aparece com
 
 ## Arquitectura
 
-```mermaid
-flowchart TB
-    subgraph VPC[VPC en dos zonas]
-        direction LR
-        A["2 subredes<br/>públicas"] ~~~ B["2 subredes<br/>privadas"] ~~~ C["2 subredes de<br/>datos"]
-    end
-    CT["CloudTrail"] --> S3[("Bucket de<br/>auditoría")]
-    K["Clave KMS con<br/>rotación"] --> S3
-    VPC --> F["Registro de<br/>tráfico"]
-    F -.-> AL["Alarma por<br/>tráfico<br/>rechazado"]
-    T["Prueba<br/>temporal que<br/>genera<br/>rechazos"] -.-> VPC
-    N["NAT"] -.-> VPC
-    G["GitHub Actions<br/>con OIDC"] -.-> P["Plan revisado"]
-    classDef propuesto stroke-dasharray: 5 5
-    class T,N,G,P propuesto
-```
+![Dos zonas de disponibilidad con subredes públicas, de aplicación y de datos. CloudTrail archiva eventos en S3. Flow Logs alimenta una alarma independiente en CloudWatch.](assets/architecture-es.svg)
 
-Continuo: comprobado en AWS. Punteado: preparado en el código, sin comprobar en AWS. La alarma se creó, pero falta verla cambiar de estado.
+Las dos subredes públicas usan la misma puerta de enlace de Internet. El bucket de auditoría recibió eventos. La alarma de tráfico quedó sin datos para evaluar.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/ARCHITECTURE.es.md) · [Implementación](terraform/modules/networking/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 ## Probar el control de planes
 
