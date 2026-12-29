@@ -26,15 +26,15 @@ Tested on December 26, 2026 and deleted the same day. The alarm shows `INSUFFICI
 flowchart TB
     subgraph VPC[VPC in two zones]
         direction LR
-        A[2 public subnets] ~~~ B[2 private subnets] ~~~ C[2 data subnets]
+        A["2 public<br/>subnets"] ~~~ B["2 private<br/>subnets"] ~~~ C["2 data subnets"]
     end
-    CT[CloudTrail] --> S3[(Audit bucket)]
-    K[KMS key with rotation] --> S3
-    VPC --> F[Traffic log]
-    F -.-> AL[Rejected-traffic alarm]
-    T[Temporary test that causes rejections] -.-> VPC
-    N[NAT] -.-> VPC
-    G[GitHub Actions with OIDC] -.-> P[Reviewed plan]
+    CT["CloudTrail"] --> S3[("Audit bucket")]
+    K["KMS key with<br/>rotation"] --> S3
+    VPC --> F["Traffic log"]
+    F -.-> AL["Rejected-<br/>traffic alarm"]
+    T["Temporary test<br/>that causes<br/>rejections"] -.-> VPC
+    N["NAT"] -.-> VPC
+    G["GitHub Actions<br/>with OIDC"] -.-> P["Reviewed plan"]
     classDef proposed stroke-dasharray: 5 5
     class T,N,G,P proposed
 ```

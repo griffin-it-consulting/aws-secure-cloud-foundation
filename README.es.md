@@ -26,15 +26,15 @@ Prueba del 26 de diciembre de 2026, borrada el mismo día. La alarma aparece com
 flowchart TB
     subgraph VPC[VPC en dos zonas]
         direction LR
-        A[2 subredes públicas] ~~~ B[2 subredes privadas] ~~~ C[2 subredes de datos]
+        A["2 subredes<br/>públicas"] ~~~ B["2 subredes<br/>privadas"] ~~~ C["2 subredes de<br/>datos"]
     end
-    CT[CloudTrail] --> S3[(Bucket de auditoría)]
-    K[Clave KMS con rotación] --> S3
-    VPC --> F[Registro de tráfico]
-    F -.-> AL[Alarma por tráfico rechazado]
-    T[Prueba temporal que genera rechazos] -.-> VPC
-    N[NAT] -.-> VPC
-    G[GitHub Actions con OIDC] -.-> P[Plan revisado]
+    CT["CloudTrail"] --> S3[("Bucket de<br/>auditoría")]
+    K["Clave KMS con<br/>rotación"] --> S3
+    VPC --> F["Registro de<br/>tráfico"]
+    F -.-> AL["Alarma por<br/>tráfico<br/>rechazado"]
+    T["Prueba<br/>temporal que<br/>genera<br/>rechazos"] -.-> VPC
+    N["NAT"] -.-> VPC
+    G["GitHub Actions<br/>con OIDC"] -.-> P["Plan revisado"]
     classDef propuesto stroke-dasharray: 5 5
     class T,N,G,P propuesto
 ```
