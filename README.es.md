@@ -14,9 +14,32 @@
 
 ## Evidencia del despliegue
 
-[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/aws-test/01-despliegue-y-controles.png)](assets/aws-test-4k/01-despliegue-y-controles.png)
+[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/evidence-1920/01-despliegue-y-controles.png)](assets/evidence-full-hd/01-despliegue-y-controles.png)
 
-[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-controles.png) · [Todas las capturas (11)](docs/DETALLES.es.md#aws-4k)
+[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-controles.png) · [Sin márgenes](assets/evidence-1920/01-despliegue-y-controles.png) · [Original](assets/aws-test/01-despliegue-y-controles.png) · [4K](assets/aws-test-4k/01-despliegue-y-controles.png)
+
+<details>
+<summary>Ver las 11 capturas y sus resoluciones</summary>
+
+Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+
+| Captura | Full HD | Sin márgenes | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · Protección del bucket de auditoría | [Full HD](assets/evidence-full-hd/01-despliegue-y-controles.png) | [1920 × 766](assets/evidence-1920/01-despliegue-y-controles.png) | [Original](assets/aws-test/01-despliegue-y-controles.png) | [4K](assets/aws-test-4k/01-despliegue-y-controles.png) |
+| 02 · Entrega de registros de CloudTrail | [Full HD](assets/evidence-full-hd/05-registros-entregados.png) | [1920 × 767](assets/evidence-1920/05-registros-entregados.png) | [Original](assets/aws-test/05-registros-entregados.png) | [4K](assets/aws-test-4k/05-registros-entregados.png) |
+| 03 · Retiro de la infraestructura | [Full HD](assets/evidence-full-hd/10-eliminado.png) | [1920 × 767](assets/evidence-1920/10-eliminado.png) | [Original](assets/aws-test/10-eliminado.png) | [4K](assets/aws-test-4k/10-eliminado.png) |
+| 04 · Red aislada | [Full HD](assets/evidence-full-hd/02-red-vpc.png) | [1920 × 1111](assets/evidence-1920/02-red-vpc.png) | [Original](assets/aws-test/02-red-vpc.png) | [4K](assets/aws-test-4k/02-red-vpc.png) |
+| 05 · Subredes | [Full HD](assets/evidence-full-hd/03-subredes.png) | [1920 × 767](assets/evidence-1920/03-subredes.png) | [Original](assets/aws-test/03-subredes.png) | [4K](assets/aws-test-4k/03-subredes.png) |
+| 06 · Registro de actividad | [Full HD](assets/evidence-full-hd/04-auditoria-cloudtrail.png) | [1920 × 1111](assets/evidence-1920/04-auditoria-cloudtrail.png) | [Original](assets/aws-test/04-auditoria-cloudtrail.png) | [4K](assets/aws-test-4k/04-auditoria-cloudtrail.png) |
+| 07 · Bucket de auditoría | [Full HD](assets/evidence-full-hd/06-bucket-auditoria.png) | [1920 × 1111](assets/evidence-1920/06-bucket-auditoria.png) | [Original](assets/aws-test/06-bucket-auditoria.png) | [4K](assets/aws-test-4k/06-bucket-auditoria.png) |
+| 08 · Bloqueo de acceso público | [Full HD](assets/evidence-full-hd/07-acceso-publico-bloqueado.png) | [1920 × 1111](assets/evidence-1920/07-acceso-publico-bloqueado.png) | [Original](assets/aws-test/07-acceso-publico-bloqueado.png) | [4K](assets/aws-test-4k/07-acceso-publico-bloqueado.png) |
+| 09 · Clave de cifrado | [Full HD](assets/evidence-full-hd/08-clave-cifrado.png) | [1920 × 1111](assets/evidence-1920/08-clave-cifrado.png) | [Original](assets/aws-test/08-clave-cifrado.png) | [4K](assets/aws-test-4k/08-clave-cifrado.png) |
+| 10 · Alarma de tráfico rechazado | [Full HD](assets/evidence-full-hd/09-alarma.png) | [1920 × 1111](assets/evidence-1920/09-alarma.png) | [Original](assets/aws-test/09-alarma.png) | [4K](assets/aws-test-4k/09-alarma.png) |
+| 11 · Revisión tras la eliminación | [Full HD](assets/evidence-full-hd/11-sin-buckets.png) | [1920 × 1111](assets/evidence-1920/11-sin-buckets.png) | [Original](assets/aws-test/11-sin-buckets.png) | [4K](assets/aws-test-4k/11-sin-buckets.png) |
+
+[Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
+
+</details>
 
 Prueba del 26 de diciembre de 2026, borrada el mismo día. La alarma aparece como `INSUFFICIENT_DATA`: existía, pero no recibió datos. También se ve un cambio pendiente en el cifrado del bucket. Ya está corregido en el código, sin volver a desplegar. [Registro](VALIDATION.md#aws-test--2026-12-26)
 
