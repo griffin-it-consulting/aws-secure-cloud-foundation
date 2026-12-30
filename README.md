@@ -14,18 +14,18 @@
 
 ## Deployment evidence
 
-[![CloudShell shows 42 resources created, auditing active and public access blocked](assets/evidence-1920/01-despliegue-y-controles.png)](assets/evidence-full-hd/01-despliegue-y-controles.png)
+[![CloudShell shows 42 resources created, auditing active and public access blocked](assets/evidence-1920/01-cloudshell-controles.png)](assets/evidence-full-hd/01-cloudshell-controles.png)
 
-[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-controles.png) · [No margins](assets/evidence-1920/01-despliegue-y-controles.png) · [Original](assets/aws-test/01-despliegue-y-controles.png) · [4K](assets/aws-test-4k/01-despliegue-y-controles.png)
+*Edited CloudShell view* · [Full HD · 1920 × 1080](assets/evidence-full-hd/01-cloudshell-controles.png) · [No margins](assets/evidence-1920/01-cloudshell-controles.png) · [Original](assets/aws-test/01-despliegue-y-controles.png) · [4K](assets/aws-test-4k/01-cloudshell-controles.png)
 
 <details>
 <summary>View all 11 screenshots and resolutions</summary>
 
-The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
+The first preview is an edited version of the CloudShell screenshot. Use the **Original** column to verify each test. The Full HD version adds margins to avoid cropping.
 
 | Screenshot | Full HD | No margins | Original | 4K |
 | --- | --- | --- | --- | --- |
-| 01 · Audit bucket protection | [Full HD](assets/evidence-full-hd/01-despliegue-y-controles.png) | [1920 × 766](assets/evidence-1920/01-despliegue-y-controles.png) | [Original](assets/aws-test/01-despliegue-y-controles.png) | [4K](assets/aws-test-4k/01-despliegue-y-controles.png) |
+| 01 · Audit bucket protection | [Full HD](assets/evidence-full-hd/01-cloudshell-controles.png) | [1920 × 1024](assets/evidence-1920/01-cloudshell-controles.png) | [Original](assets/aws-test/01-despliegue-y-controles.png) | [4K](assets/aws-test-4k/01-cloudshell-controles.png) |
 | 02 · CloudTrail log delivery | [Full HD](assets/evidence-full-hd/05-registros-entregados.png) | [1920 × 767](assets/evidence-1920/05-registros-entregados.png) | [Original](assets/aws-test/05-registros-entregados.png) | [4K](assets/aws-test-4k/05-registros-entregados.png) |
 | 03 · Infrastructure cleanup | [Full HD](assets/evidence-full-hd/10-eliminado.png) | [1920 × 767](assets/evidence-1920/10-eliminado.png) | [Original](assets/aws-test/10-eliminado.png) | [4K](assets/aws-test-4k/10-eliminado.png) |
 | 04 · Isolated network | [Full HD](assets/evidence-full-hd/02-red-vpc.png) | [1920 × 1111](assets/evidence-1920/02-red-vpc.png) | [Original](assets/aws-test/02-red-vpc.png) | [4K](assets/aws-test-4k/02-red-vpc.png) |

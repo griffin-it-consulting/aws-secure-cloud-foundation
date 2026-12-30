@@ -14,18 +14,18 @@
 
 ## Evidencia del despliegue
 
-[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/evidence-1920/01-despliegue-y-controles.png)](assets/evidence-full-hd/01-despliegue-y-controles.png)
+[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/evidence-1920/01-cloudshell-controles.png)](assets/evidence-full-hd/01-cloudshell-controles.png)
 
-[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-controles.png) · [Sin márgenes](assets/evidence-1920/01-despliegue-y-controles.png) · [Original](assets/aws-test/01-despliegue-y-controles.png) · [4K](assets/aws-test-4k/01-despliegue-y-controles.png)
+*Vista editada de CloudShell* · [Full HD · 1920 × 1080](assets/evidence-full-hd/01-cloudshell-controles.png) · [Sin márgenes](assets/evidence-1920/01-cloudshell-controles.png) · [Original](assets/aws-test/01-despliegue-y-controles.png) · [4K](assets/aws-test-4k/01-cloudshell-controles.png)
 
 <details>
 <summary>Ver las 11 capturas y sus resoluciones</summary>
 
-Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+La primera vista es una edición de la captura de CloudShell. Consulta la columna **Original** para verificar los datos de cada prueba. La versión Full HD añade márgenes para evitar recortes.
 
 | Captura | Full HD | Sin márgenes | Original | 4K |
 | --- | --- | --- | --- | --- |
-| 01 · Protección del bucket de auditoría | [Full HD](assets/evidence-full-hd/01-despliegue-y-controles.png) | [1920 × 766](assets/evidence-1920/01-despliegue-y-controles.png) | [Original](assets/aws-test/01-despliegue-y-controles.png) | [4K](assets/aws-test-4k/01-despliegue-y-controles.png) |
+| 01 · Protección del bucket de auditoría | [Full HD](assets/evidence-full-hd/01-cloudshell-controles.png) | [1920 × 1024](assets/evidence-1920/01-cloudshell-controles.png) | [Original](assets/aws-test/01-despliegue-y-controles.png) | [4K](assets/aws-test-4k/01-cloudshell-controles.png) |
 | 02 · Entrega de registros de CloudTrail | [Full HD](assets/evidence-full-hd/05-registros-entregados.png) | [1920 × 767](assets/evidence-1920/05-registros-entregados.png) | [Original](assets/aws-test/05-registros-entregados.png) | [4K](assets/aws-test-4k/05-registros-entregados.png) |
 | 03 · Retiro de la infraestructura | [Full HD](assets/evidence-full-hd/10-eliminado.png) | [1920 × 767](assets/evidence-1920/10-eliminado.png) | [Original](assets/aws-test/10-eliminado.png) | [4K](assets/aws-test-4k/10-eliminado.png) |
 | 04 · Red aislada | [Full HD](assets/evidence-full-hd/02-red-vpc.png) | [1920 × 1111](assets/evidence-1920/02-red-vpc.png) | [Original](assets/aws-test/02-red-vpc.png) | [4K](assets/aws-test-4k/02-red-vpc.png) |
