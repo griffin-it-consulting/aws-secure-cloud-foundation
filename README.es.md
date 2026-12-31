@@ -14,28 +14,22 @@
 
 ## Evidencia del despliegue
 
-[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado](assets/evidence-1920/01-cloudshell-controles.png)](assets/evidence-full-hd/01-cloudshell-controles.png)
-
-*Vista editada de CloudShell* · [Full HD · 1920 × 1080](assets/evidence-full-hd/01-cloudshell-controles.png) · [Sin márgenes](assets/evidence-1920/01-cloudshell-controles.png) · [Original](assets/aws-test/01-despliegue-y-controles.png) · [4K](assets/aws-test-4k/01-cloudshell-controles.png)
+[![CloudShell muestra 42 recursos creados, la auditoría activa y el acceso público bloqueado (imagen editada)](assets/aws-test-4k/01-cloudshell-controles.png)](assets/aws-test-4k/01-cloudshell-controles.png)
 
 <details>
-<summary>Ver las 11 capturas y sus resoluciones</summary>
+<summary>Ver las 11 capturas · 4K</summary>
 
-La primera vista es una edición de la captura de CloudShell. Consulta la columna **Original** para verificar los datos de cada prueba. La versión Full HD añade márgenes para evitar recortes.
-
-| Captura | Full HD | Sin márgenes | Original | 4K |
-| --- | --- | --- | --- | --- |
-| 01 · Protección del bucket de auditoría | [Full HD](assets/evidence-full-hd/01-cloudshell-controles.png) | [1920 × 1024](assets/evidence-1920/01-cloudshell-controles.png) | [Original](assets/aws-test/01-despliegue-y-controles.png) | [4K](assets/aws-test-4k/01-cloudshell-controles.png) |
-| 02 · Entrega de registros de CloudTrail | [Full HD](assets/evidence-full-hd/05-registros-entregados.png) | [1920 × 767](assets/evidence-1920/05-registros-entregados.png) | [Original](assets/aws-test/05-registros-entregados.png) | [4K](assets/aws-test-4k/05-registros-entregados.png) |
-| 03 · Retiro de la infraestructura | [Full HD](assets/evidence-full-hd/10-eliminado.png) | [1920 × 767](assets/evidence-1920/10-eliminado.png) | [Original](assets/aws-test/10-eliminado.png) | [4K](assets/aws-test-4k/10-eliminado.png) |
-| 04 · Red aislada | [Full HD](assets/evidence-full-hd/02-red-vpc.png) | [1920 × 1111](assets/evidence-1920/02-red-vpc.png) | [Original](assets/aws-test/02-red-vpc.png) | [4K](assets/aws-test-4k/02-red-vpc.png) |
-| 05 · Subredes | [Full HD](assets/evidence-full-hd/03-subredes.png) | [1920 × 767](assets/evidence-1920/03-subredes.png) | [Original](assets/aws-test/03-subredes.png) | [4K](assets/aws-test-4k/03-subredes.png) |
-| 06 · Registro de actividad | [Full HD](assets/evidence-full-hd/04-auditoria-cloudtrail.png) | [1920 × 1111](assets/evidence-1920/04-auditoria-cloudtrail.png) | [Original](assets/aws-test/04-auditoria-cloudtrail.png) | [4K](assets/aws-test-4k/04-auditoria-cloudtrail.png) |
-| 07 · Bucket de auditoría | [Full HD](assets/evidence-full-hd/06-bucket-auditoria.png) | [1920 × 1111](assets/evidence-1920/06-bucket-auditoria.png) | [Original](assets/aws-test/06-bucket-auditoria.png) | [4K](assets/aws-test-4k/06-bucket-auditoria.png) |
-| 08 · Bloqueo de acceso público | [Full HD](assets/evidence-full-hd/07-acceso-publico-bloqueado.png) | [1920 × 1111](assets/evidence-1920/07-acceso-publico-bloqueado.png) | [Original](assets/aws-test/07-acceso-publico-bloqueado.png) | [4K](assets/aws-test-4k/07-acceso-publico-bloqueado.png) |
-| 09 · Clave de cifrado | [Full HD](assets/evidence-full-hd/08-clave-cifrado.png) | [1920 × 1111](assets/evidence-1920/08-clave-cifrado.png) | [Original](assets/aws-test/08-clave-cifrado.png) | [4K](assets/aws-test-4k/08-clave-cifrado.png) |
-| 10 · Alarma de tráfico rechazado | [Full HD](assets/evidence-full-hd/09-alarma.png) | [1920 × 1111](assets/evidence-1920/09-alarma.png) | [Original](assets/aws-test/09-alarma.png) | [4K](assets/aws-test-4k/09-alarma.png) |
-| 11 · Revisión tras la eliminación | [Full HD](assets/evidence-full-hd/11-sin-buckets.png) | [1920 × 1111](assets/evidence-1920/11-sin-buckets.png) | [Original](assets/aws-test/11-sin-buckets.png) | [4K](assets/aws-test-4k/11-sin-buckets.png) |
+1. [Protección del bucket de auditoría](assets/aws-test-4k/01-cloudshell-controles.png)
+2. [Entrega de registros de CloudTrail](assets/aws-test-4k/05-registros-entregados.png)
+3. [Retiro de la infraestructura](assets/aws-test-4k/10-eliminado.png)
+4. [Red aislada](assets/aws-test-4k/02-red-vpc.png)
+5. [Subredes](assets/aws-test-4k/03-subredes.png)
+6. [Registro de actividad](assets/aws-test-4k/04-auditoria-cloudtrail.png)
+7. [Bucket de auditoría](assets/aws-test-4k/06-bucket-auditoria.png)
+8. [Bloqueo de acceso público](assets/aws-test-4k/07-acceso-publico-bloqueado.png)
+9. [Clave de cifrado](assets/aws-test-4k/08-clave-cifrado.png)
+10. [Alarma de tráfico rechazado](assets/aws-test-4k/09-alarma.png)
+11. [Revisión tras la eliminación](assets/aws-test-4k/11-sin-buckets.png)
 
 [Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
 
