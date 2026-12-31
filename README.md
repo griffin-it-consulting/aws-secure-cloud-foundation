@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Audited AWS network. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.png" alt="Griffin IT Consulting™ · AWS SERIES 01 / 07 · Secure Cloud Foundation · Network auditing · VPC · CloudTrail · KMS · Emanuel G. Michea" width="100%">
 
 # Audited AWS network: VPC, CloudTrail and KMS with Terraform
 
