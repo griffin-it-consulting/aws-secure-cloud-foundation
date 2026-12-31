@@ -2,7 +2,7 @@
 
 # Audited AWS network: VPC, CloudTrail and KMS with Terraform
 
-[Español](README.es.md) · [![Checks](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
+**English** · [Español](README.es.md) · [AWS portfolio](https://griffin-it-consulting.github.io/?lang=en#projects) · [![Checks](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/workflows/terraform-ci.yml)
 
 **Problem.** Before running an application on AWS you need an organized network and a record of who did what.<br>
 **What I built.** A VPC with separate subnets, encrypted auditing, a rejected-traffic alarm and a check that stops dangerous plans.<br>
@@ -80,14 +80,24 @@ Code [for evaluation only](LICENSE)
 ---
 
 <a name="credentials"></a>
+<div align="center">
+<p><strong>Emanuel G. Michea</strong><br>Cloud Engineer</p>
+<table>
+  <tr>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" width="54" height="54" alt=""><br><sub>AWS Certified<br>Developer Associate</sub></a>
+    </td>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" width="54" height="54" alt=""><br><sub>CompTIA<br>Security+ ce</sub></a>
+    </td>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" width="54" height="54" alt=""><br><sub>AMD ROCm<br>Certified Associate</sub></a>
+    </td>
+  </tr>
+</table>
 <p>
-  <strong>Emanuel G. Michea</strong> &nbsp;·&nbsp; <sub>Cloud Engineer</sub><br>
-  <sub>
-    <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" height="30" width="30" align="middle" alt="">&nbsp;AWS Certified Developer – Associate</a><br>
-    <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" height="30" width="30" align="middle" alt="">&nbsp;CompTIA Security+ ce</a><br>
-    <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" height="30" width="30" align="middle" alt="">&nbsp;AMD ROCm Certified Associate</a>
-  </sub>
+  <a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/"><img src="assets/credentials/linkedin.svg" width="20" align="absmiddle" alt="">&nbsp;LinkedIn</a>
+  &emsp;·&emsp;
+  <a href="mailto:emanuelgm1998@gmail.com"><img src="assets/credentials/email.svg" width="20" align="absmiddle" alt="">&nbsp;Email</a>
 </p>
-<p>
-  <sub><a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/"><img src="assets/credentials/linkedin.svg" height="22" width="22" align="middle" alt="">&nbsp;LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="mailto:emanuelgm1998@gmail.com"><img src="assets/credentials/email.svg" height="19" width="19" align="middle" alt="">&nbsp;Email</a></sub>
-</p>
+</div>
