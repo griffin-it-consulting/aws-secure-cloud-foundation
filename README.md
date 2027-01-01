@@ -43,7 +43,9 @@ Tested on December 26, 2026 and deleted the same day. The alarm shows `INSUFFICI
 
 ![Two Availability Zones contain public, application and isolated data subnets. CloudTrail archives events in S3. Flow Logs feed a separate CloudWatch alarm.](assets/architecture-en.svg)
 
-Each public subnet routes to the same internet gateway. The audit bucket received events, but the traffic alarm had no data to evaluate.
+**Audit and detection.** CloudTrail records account activity in S3. VPC Flow Logs feed a separate CloudWatch alarm. Keeping the two paths independent lets operators check for rejected traffic without querying the audit archive.
+
+**What the test established.** Events reached S3. The alarm stayed in `INSUFFICIENT_DATA`. The [acceptance test](docs/ALARM-TEST.md) still needs to show that 100 rejected flows in five minutes trigger `ALARM` and that the alarm returns to `OK` once the traffic stops.
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/ARCHITECTURE.md) · [Implementation](terraform/modules/networking/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 

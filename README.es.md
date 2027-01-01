@@ -43,7 +43,9 @@ Prueba del 26 de diciembre de 2026, borrada el mismo día. La alarma aparece com
 
 ![Dos zonas de disponibilidad con subredes públicas, de aplicación y de datos. CloudTrail archiva eventos en S3. Flow Logs alimenta una alarma independiente en CloudWatch.](assets/architecture-es.svg)
 
-Las dos subredes públicas usan la misma puerta de enlace de Internet. El bucket de auditoría recibió eventos. La alarma de tráfico quedó sin datos para evaluar.
+**Auditoría y detección.** CloudTrail registra la actividad de la cuenta en S3. VPC Flow Logs alimenta una alarma independiente en CloudWatch. Separar ambos flujos permite detectar tráfico rechazado sin consultar el archivo de auditoría.
+
+**Alcance de la prueba.** Los eventos llegaron a S3. La alarma quedó en `INSUFFICIENT_DATA`. Falta [comprobar en AWS](docs/PRUEBA-ALARMA.es.md) que 100 flujos rechazados en cinco minutos activen el estado `ALARM` y que la alarma vuelva a `OK` cuando cese el tráfico.
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/ARCHITECTURE.es.md) · [Implementación](terraform/modules/networking/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
